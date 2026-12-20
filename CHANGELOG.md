@@ -53,3 +53,7 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Novo blog (blog.html + blog/*.html, 12 artigos originais) sobre varejo, ERP, PDV, promoções, OMS e omnichannel. Temas inspirados nas categorias do mercado; textos próprios, escritos para SEO e ligados às soluções da Actionbox (não é cópia de nenhum site). Capas em SVG originais (assets/blog/). CSS compartilhado em assets/blog/blog.css.
 - SEO por artigo: title, description, canonical, Open Graph/Twitter, JSON-LD (BlogPosting + BreadcrumbList), H1 único, links internos para as soluções. URLs adicionadas ao sitemap.xml.
 - Link "Blog" no menu das 18 páginas.
+
+### Blog, lote 2 – 2026-12-20
+- +24 artigos originais (total 36), incluindo as categorias Ship from store e Prateleira Infinita. Sitemap com 55 URLs.
+- Pacote de publicação pronto (blog-publish2.tgz, fora do repositório); publicação na Hostinger pendente de novo login do conector.
