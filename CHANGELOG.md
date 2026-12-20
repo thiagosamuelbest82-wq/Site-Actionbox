@@ -33,3 +33,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### Menu Soluções (cabeçalho) – 2026-12-20
 - Agora igual ao rodapé: ERPs, Ecommerce e Marketplace e Outras soluções (Reshop, Equals, PlugBoleto), nas 18 páginas.
+
+### microvix.html – 2026-12-20
+- "Soluções que funcionam junto com o Microvix": incluído o card do Equals (4 cards em linha no desktop).
