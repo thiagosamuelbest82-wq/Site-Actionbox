@@ -63,10 +63,18 @@ Site canônico: `https://www.actionboxsistemas.com.br/` (o domínio sem www redi
 - [ ] Todo mês: revisar posição das palavras-chave principais e páginas que mais convertem
 - [ ] Ao criar página nova: título único, description de 120 a 155 caracteres, canonical, entrada no sitemap
 
+## Concluído em 2026-12-20 (técnico, sem login)
+- [x] Auditoria: 56 URLs do sitemap com status 200, redirecionamentos http/www corretos, compressão Brotli ativa, nenhum link quebrado, JSON-LD válido, canonicals corretos
+- [x] Lighthouse (home, celular): Desempenho 100, SEO 100, Boas práticas 100, Acessibilidade 91
+- [x] Código de Analytics/Tag Manager pronto e Consent Mode v2 + aviso de cookies (LGPD): ver `google-ads-seo/ativar-acompanhamento.md`
+- [x] CSP liberada para Google Tag Manager e Analytics
+- [x] IndexNow: 56 URLs enviadas ao Bing e Yandex
+- [x] Plano de Google Ads e palavras-chave: `google-ads-seo/`
+
 ## Pendências técnicas do site (a resolver quando retomar)
-- [ ] **Política de segurança (CSP) no `.htaccess` bloqueia o Google Analytics e o Tag Manager.** Antes de instalar qualquer tag é preciso liberar em `script-src` (`https://www.googletagmanager.com`), `connect-src` (`https://*.google-analytics.com`, `https://*.analytics.google.com`, `https://*.googletagmanager.com`) e `img-src` (já aceita `https:`). Sem isso as tags não funcionam
+- [x] ~~**Política de segurança (CSP) no `.htaccess` bloqueia o Google Analytics e o Tag Manager.** Antes de instalar qualquer tag é preciso liberar em `script-src` (`https://www.googletagmanager.com`), `connect-src` (`https://*.google-analytics.com`, `https://*.analytics.google.com`, `https://*.googletagmanager.com`) e `img-src` (já aceita `https:`). Sem isso as tags não funcionam~~ (resolvido)
 - [ ] Títulos acima de 60 caracteres (vários no blog e em cases, e-millennium, Linx Commerce) podem ser cortados no Google; decidir se encurta
 - [ ] Faltam `width` e `height` em cerca de 30 imagens da home (evita saltos de layout)
-- [ ] Verificar se a compressão (gzip/brotli) está ativa: a resposta não mostrou `content-encoding` no teste
+- [x] Compressão verificada: Brotli ativo
 - [ ] Adicionar endereço ao schema da home depois do passo 4
-- [ ] Aviso de cookies/LGPD: obrigatório antes de ativar analytics e anúncios no Brasil
+- [x] Aviso de cookies/LGPD: implementado (aparece quando os IDs forem preenchidos)

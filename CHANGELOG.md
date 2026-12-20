@@ -3,6 +3,13 @@
 Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
 Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
 
+## 2026-12-20 – Google: acompanhamento, IndexNow e plano de anúncios
+- Novo `assets/tags-config.js` (IDs do GTM/GA4, vazios) e `assets/consent.js` (Consent Mode v2 + aviso de cookies; só aparece com ID). Incluídos em todas as páginas.
+- CSP liberada para googletagmanager.com e google-analytics.com.
+- IndexNow: arquivo de chave na raiz; 56 URLs enviadas a Bing e Yandex.
+- `google-ads-seo/`: plano de Google Ads (9 campanhas), CSV de palavras-chave e guia de ativação do Tag Manager/GA4.
+- aria-label no campo de interesse do formulário (acessibilidade).
+
 ## 2026-12-20 – Menu: Intelligence e Sites e aplicativos voltam às páginas originais
 - O commit 90148c7 tinha trocado, no menu Serviços de todas as páginas, o link de Actionbox Intelligence (→ intelligence.actionboxsistemas.com.br) e de Sites e aplicativos (→ sitescorporativos...) pelas landing pages. Voltaram para `actionbox-intelligence.html` e `desenvolvimento-de-sites-e-aplicativos.html`. Publicado.
 - As landing pages (pasta `landing-pages/`) não foram alteradas; ficam para avaliação uma a uma. Itens novos de menu que levam a landings (Calçados, Confecções, Moda, Óticas, Marketing e fidelização) continuam como estavam. Decisão do responsável: manter as landing pages no menu de segmentos.
