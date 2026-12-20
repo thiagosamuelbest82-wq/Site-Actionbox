@@ -107,3 +107,5 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Segmentos (home): novos cards Frigoríficos e açougues, Distribuidoras e Fábricas. Rodapé: link "Outros" abaixo de Óticas, que leva à seção Segmentos (/#segmentos).
 
 - Rodapé: o título "ERPs" (em Soluções) agora é um link para a seção Soluções da página inicial (/#solucoes).
+
+- Formulários: as 18 páginas internas agora enviam de verdade pelo contato.php (antes só mostravam a mensagem). contato.php (site e 7 landing pages) envia por SMTP autenticado com site@actionboxsistemas.com.br quando a senha estiver em domains/actionboxsistemas.com.br/.ab-smtp.php (fora do site); sem ela, usa o envio simples anterior.

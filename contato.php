@@ -37,6 +37,41 @@ if (isset($_SESSION['ultimo']) && time() - $_SESSION['ultimo'] < 30) {
     resp(false, 'Aguarde alguns segundos para enviar novamente.');
 }
 
+// ---- Envio autenticado (SMTP) com a caixa do domínio; a senha fica fora do site, em .ab-smtp.php ----
+function ab_cfg() {
+    for ($i = 1; $i <= 5; $i++) {
+        $f = __DIR__; for ($j = 0; $j < $i; $j++) { $f = dirname($f); }
+        $f .= '/.ab-smtp.php';
+        if (is_file($f)) { $c = @include $f; if (is_array($c) && !empty($c['user']) && !empty($c['pass'])) return $c; }
+    }
+    return null;
+}
+function ab_smtp($cfg, $to, $assunto, $corpo, $replyNome, $replyEmail) {
+    $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+    $s = @stream_socket_client('ssl://smtp.hostinger.com:465', $en, $es, 12, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$s) return false;
+    stream_set_timeout($s, 12);
+    $rd = function () use ($s) { $r = ''; while (($l = fgets($s, 515)) !== false) { $r .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; } return $r; };
+    $cmd = function ($c, $ok) use ($s, $rd) { fwrite($s, $c . "\r\n"); return strpos($rd(), (string)$ok) === 0; };
+    $from = $cfg['user'];
+    $okAll = strpos($rd(), '220') === 0
+        && $cmd('EHLO actionboxsistemas.com.br', 250)
+        && $cmd('AUTH LOGIN', 334) && $cmd(base64_encode($from), 334) && $cmd(base64_encode($cfg['pass']), 235)
+        && $cmd('MAIL FROM:<' . $from . '>', 250) && $cmd('RCPT TO:<' . $to . '>', 250) && $cmd('DATA', 354);
+    if ($okAll) {
+        $h = 'Date: ' . date('r') . "\r\n"
+           . 'From: =?UTF-8?B?' . base64_encode('Site Actionbox') . '?= <' . $from . ">\r\n"
+           . 'To: <' . $to . ">\r\n"
+           . 'Reply-To: =?UTF-8?B?' . base64_encode($replyNome) . '?= <' . $replyEmail . ">\r\n"
+           . 'Subject: ' . $assunto . "\r\n"
+           . 'Message-ID: <' . bin2hex(random_bytes(12)) . '@actionboxsistemas.com.br>' . "\r\n"
+           . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n";
+        $okAll = $cmd($h . "\r\n" . chunk_split(base64_encode($corpo)) . "\r\n.", 250);
+    }
+    @fwrite($s, "QUIT\r\n"); @fclose($s);
+    return $okAll;
+}
+
 function limpa($v, $max = 2000) {
     $v = trim(strip_tags((string)$v));
     $v = str_replace(["\r", "\n"], ' ', $v); // evita injeção de cabeçalho
@@ -47,6 +82,7 @@ $nome     = limpa($_POST['nome'] ?? '', 120);
 $email    = limpa($_POST['email'] ?? '', 160);
 $telefone = limpa($_POST['telefone'] ?? '', 40);
 $interesse = limpa($_POST['interesse'] ?? '', 80);
+$empresa  = limpa($_POST['empresa'] ?? '', 120);
 $mensagem = trim(strip_tags((string)($_POST['mensagem'] ?? '')));
 $mensagem = mb_substr($mensagem, 0, 3000);
 
@@ -57,7 +93,7 @@ if (stripos($interesse, 'Tenho interesse') === 0) { $interesse = 'Não informado
 
 $pagina = limpa($_SERVER['HTTP_REFERER'] ?? '', 200);
 $corpo = "Novo contato pelo site Actionbox Sistemas\n\n"
-       . "Nome: $nome\nE-mail: $email\nTelefone/WhatsApp: $telefone\nInteresse: $interesse\n\n"
+       . "Nome: $nome\nE-mail: $email\nTelefone/WhatsApp: $telefone\nInteresse: $interesse\n" . ($empresa !== '' ? "Empresa: $empresa\n" : '') . "\n"
        . "Mensagem:\n" . ($mensagem !== '' ? $mensagem : '(sem mensagem)') . "\n\n"
        . "Página: $pagina\nData: " . date('d/m/Y H:i') . "\n";
 
@@ -66,7 +102,10 @@ $headers = "From: Site Actionbox <" . REMETENTE . ">\r\n"
          . "Reply-To: $nome <$email>\r\n"
          . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
-if (mail(DESTINO, $assunto, $corpo, $headers, '-f' . REMETENTE)) {
+$cfgSmtp = ab_cfg();
+$enviado = $cfgSmtp ? ab_smtp($cfgSmtp, DESTINO, $assunto, $corpo, $nome, $email) : false;
+if (!$enviado) { $enviado = mail(DESTINO, $assunto, $corpo, $headers, '-f' . REMETENTE); }
+if ($enviado) {
     $_SESSION['ultimo'] = time();
     $marcas[] = time(); @file_put_contents($arq, implode(",", $marcas), LOCK_EX);
     resp(true);
