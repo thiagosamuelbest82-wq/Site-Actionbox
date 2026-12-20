@@ -3,6 +3,10 @@
 Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
 Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
 
+## 2026-12-20 – Vídeos maiores e Seja Finder no rodapé
+- `cases.html`: vídeos maiores no desktop (área de 1360 px; destaque 1,5fr/0,7fr). Mobile inalterado.
+- Rodapé (coluna Institucional, 56 páginas): novo link "Seja Finder" → `programa-finder.html`.
+
 ## 2026-12-20 – Correção dos vídeos em cases
 - Causa: a CSP do `.htaccess` tinha `frame-src 'none'`, que bloqueava os iframes do YouTube ("Este conteúdo está bloqueado"). Agora `frame-src` libera `youtube-nocookie.com` e `youtube.com`. Publicado.
 
