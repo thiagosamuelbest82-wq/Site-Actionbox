@@ -86,3 +86,16 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Novo `.htaccess`: sem listagem de pastas, bloqueio de arquivos ocultos/de bastidores, cabeçalhos de segurança (HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP, X-Robots-Tag noai), bloqueio por User-Agent de robôs de treinamento de IA e programas de cópia de site.
 - `robots.txt`: lista de robôs de IA proibidos e `Disallow: /contato.php`.
 - `contato.php`: só aceita envio vindo do próprio site (Origin/Referer), limite de 5 envios/hora por IP, cookie de sessão seguro, cabeçalhos nosniff/no-store.
+
+## 2026-12-20 - Landing pages de conversão
+- 7 landing pages, uma por subdomínio (pasta do repositório em `landing-pages/`, gerador em `ferramentas/lp-build.js`, conteúdo em `ferramentas/lp-data.js`):
+  - calçados (`xn--calados-wxa`, aparece como calçados.actionboxsistemas.com.br) → Seta Digital
+  - confeccoes → Linx ERP / e-millennium
+  - moda → Microvix
+  - oticas → Microvix Vision e VisioLens
+  - intelligence → Actionbox Intelligence
+  - sitescorporativos → Sites e aplicativos
+  - mkt → Linx Reshop (marketing e fidelização)
+- Cada página: formulário no topo, dores e solução, "como funciona", FAQ com dados estruturados, WhatsApp fixo, barra fixa no celular, SEO próprio (canonical, sitemap, robots) e `.htaccess` com cabeçalhos de segurança e bloqueio de robôs de IA.
+- Formulário de cada landing envia por `contato.php` próprio (aceita subdomínios, registra a landing de origem, o porte e a campanha UTM). Já dispara eventos `generate_lead` (GA), `Lead` (Meta Pixel) e `dataLayer` se esses scripts forem instalados.
+- Menu: nova coluna "Por segmento" em Soluções (Calçados, Confecções, Moda, Óticas); em Serviços, "Actionbox Intelligence" e "Sites e aplicativos" agora levam às landing pages e foi criado "Marketing e fidelização". Rodapé atualizado.
