@@ -3,6 +3,9 @@
 Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
 Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
 
+## 2026-12-20 – Correção dos vídeos em cases
+- Causa: a CSP do `.htaccess` tinha `frame-src 'none'`, que bloqueava os iframes do YouTube ("Este conteúdo está bloqueado"). Agora `frame-src` libera `youtube-nocookie.com` e `youtube.com`. Publicado.
+
 ## 2026-12-20 – Linx Commerce: marcas e segmentos
 - `linx-commerce.html`: nova seção "Marcas que vendem com o Linx Commerce" (11 logos em `assets/clientes/linx-commerce/`, fonte: linxcommerce.com.br) e cards de Farmacêutico, Automotivo e Supermercados detalhados. Publicado no ar.
 
