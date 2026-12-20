@@ -73,3 +73,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Microvix: em "O que é o Linx Microvix", imagem ao lado do texto e o bloco "Implantação com a Actionbox" abaixo (largura total).
 
 - Microvix: título do banner em 2 linhas; imagem do banner reposicionada (canto inferior direito, 36% da largura) para não sobrepor o texto.
+
+### Fotos nas soluções – 2026-12-20
+- Fotos (banco de imagens): ótica no Microvix Vision, loja de calçados no Seta Digital, loja de moda no E-millennium e clientes em loja de moda no Microvix. Nas três primeiras, "Visão geral" ficou com a foto ao lado do texto e o bloco "Implantação com a Actionbox" abaixo; no Microvix a foto está em "Ideal para".
