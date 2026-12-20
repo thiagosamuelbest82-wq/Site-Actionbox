@@ -134,7 +134,7 @@ form input:focus,form select:focus,form textarea:focus{border-color:var(--red-l)
 
 /* footer */
 footer{background:var(--ink);color:#9ca1ae;padding:80px 0 30px;border-top:1px solid rgba(255,255,255,.08)}
-footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr .9fr 1.2fr;gap:32px}
 footer img{height:48px;margin-bottom:18px}
 footer h4{color:#fff;font-size:.9rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:18px}
 footer li{margin-bottom:10px;font-size:.95rem}footer a:hover{color:var(--red-l)}

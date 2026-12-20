@@ -78,3 +78,5 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Fotos (banco de imagens): ótica no Microvix Vision, loja de calçados no Seta Digital, loja de moda no E-millennium e clientes em loja de moda no Microvix. Nas três primeiras, "Visão geral" ficou com a foto ao lado do texto e o bloco "Implantação com a Actionbox" abaixo; no Microvix a foto está em "Ideal para".
 
 - Fotos (suas, da pasta IMAGENS SHUTTERSTOCK): Reshop, Equals e Linx ERP em "Visão geral" (foto ao lado do texto, bloco de implantação abaixo). No E-millennium a foto de loja de moda foi trocada pela do centro de distribuição.
+
+- Rodapé: nova coluna "Institucional" (Sobre nós, Cases, Suporte, Contato). "Sobre nós" saiu do menu do cabeçalho em todas as páginas (inclui blog).
