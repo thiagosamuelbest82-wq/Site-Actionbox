@@ -103,3 +103,5 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Rodapé reordenado: Institucional, Soluções, Mais e Contato. O grupo "Outras soluções" (Reshop, Equals, PlugBoleto) passou para baixo de "Mais".
 
 - Rodapé: o grupo "Por segmento" (Calçados, Confecções, Moda, Óticas) saiu de Soluções e ficou abaixo de Institucional.
+
+- Segmentos (home): novos cards Frigoríficos e açougues, Distribuidoras e Fábricas. Rodapé: link "Outros" abaixo de Óticas, que leva à seção Segmentos (/#segmentos).
