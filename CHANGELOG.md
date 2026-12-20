@@ -99,3 +99,5 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Cada página: formulário no topo, dores e solução, "como funciona", FAQ com dados estruturados, WhatsApp fixo, barra fixa no celular, SEO próprio (canonical, sitemap, robots) e `.htaccess` com cabeçalhos de segurança e bloqueio de robôs de IA.
 - Formulário de cada landing envia por `contato.php` próprio (aceita subdomínios, registra a landing de origem, o porte e a campanha UTM). Já dispara eventos `generate_lead` (GA), `Lead` (Meta Pixel) e `dataLayer` se esses scripts forem instalados.
 - Menu: nova coluna "Por segmento" em Soluções (Calçados, Confecções, Moda, Óticas); em Serviços, "Actionbox Intelligence" e "Sites e aplicativos" agora levam às landing pages e foi criado "Marketing e fidelização". Rodapé atualizado.
+
+- Rodapé reordenado: Institucional, Soluções, Mais e Contato. O grupo "Outras soluções" (Reshop, Equals, PlugBoleto) passou para baixo de "Mais".
