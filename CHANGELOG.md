@@ -42,3 +42,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### Backup e documentação – 2026-12-20
 - Criado backup/site-no-ar-2026-12-20/ (site público como estava no ar) e README.md com estrutura, forma de publicar, formulário e pendências.
+
+### Imagens de produto – 2026-12-20
+- microvix.html: tela do painel de faturamento dentro da seção "O que é o Linx Microvix" (sem seção nova). Arquivo em assets/produtos/. Fotos de produto das demais soluções entram do mesmo jeito.
