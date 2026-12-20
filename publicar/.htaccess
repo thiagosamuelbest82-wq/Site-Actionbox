@@ -1,0 +1,45 @@
+# Actionbox Sistemas - segurança e URLs limpas
+# Vale só para o site principal; as pastas app/ e mkt/ (outros sistemas) ficam de fora dos cabeçalhos.
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) Sem "www" -> com "www" (endereço único, bom para SEO)
+RewriteCond %{HTTP_HOST} ^actionboxsistemas\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://www.actionboxsistemas.com.br/$1 [R=301,L]
+
+# 2) /index.html -> /
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?#]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# 3) Bloqueia robôs de treinamento de IA e programas de cópia de site
+RewriteCond %{REQUEST_URI} !^/robots\.txt$
+RewriteCond %{HTTP_USER_AGENT} "(GPTBot|ChatGPT-User|ClaudeBot|Claude-Web|anthropic-ai|CCBot|Bytespider|Amazonbot|cohere-ai|Diffbot|FacebookBot|meta-externalagent|ImagesiftBot|Omgilibot|Timpibot|YouBot|PetalBot|Perplexity-User|Applebot-Extended|Google-Extended|GoogleOther|Scrapy|HTTrack|WebCopier|WebZIP|SiteSucker|Teleport|OfflineExplorer|Offline.Explorer|MJ12bot|DataForSeoBot|img2dataset|Webzio|Kangaroo)" [NC]
+RewriteRule ^ - [F,L]
+</IfModule>
+
+# Arquivos ocultos e de bastidores nunca são públicos
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(bak|old|orig|sql|log|tgz|tar|gz|md|ini|sh|env|yml|yaml)$">
+  Require all denied
+</FilesMatch>
+<Files "default.php">
+  Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+<If "%{HTTP_HOST} =~ /^(www\.)?actionboxsistemas\.com\.br$/ && %{REQUEST_URI} !~ m#^/(app|mkt)(/|$)#">
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Robots-Tag "noai, noimageai"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+</If>
+</IfModule>

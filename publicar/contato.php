@@ -1,6 +1,8 @@
 <?php
 // Recebe o formulário de contato do site e envia por e-mail para o comercial.
 header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
 
 const DESTINO = 'comercial@actionboxsistemas.com.br';
 const REMETENTE = 'site@actionboxsistemas.com.br'; // precisa ser um endereço do próprio domínio
@@ -12,10 +14,24 @@ function resp($ok, $erro = '') {
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); resp(false, 'Método inválido.'); }
 
+// Só aceita envios vindos do próprio site (bloqueia formulários colocados em outros sites)
+$origem = $_SERVER["HTTP_ORIGIN"] ?? ($_SERVER["HTTP_REFERER"] ?? "");
+$hostOrigem = $origem !== "" ? parse_url($origem, PHP_URL_HOST) : "";
+if (!is_string($hostOrigem) || !preg_match("/^(www\.)?actionboxsistemas\.com\.br$/i", $hostOrigem)) {
+    http_response_code(403); resp(false, "Origem não permitida.");
+}
+
+// Limite por IP: no máximo 5 envios por hora (vale mesmo sem cookies)
+$ip = $_SERVER["REMOTE_ADDR"] ?? "0";
+$arq = sys_get_temp_dir() . "/ab_form_" . md5($ip);
+$marcas = is_file($arq) ? array_filter(array_map("intval", explode(",", (string)@file_get_contents($arq))), fn($t) => $t > time() - 3600) : [];
+if (count($marcas) >= 5) { http_response_code(429); resp(false, "Muitos envios seguidos. Tente novamente mais tarde ou fale pelo WhatsApp (38) 99142-0242."); }
+
 // Anti-spam: campo oculto que humanos não preenchem
 if (!empty($_POST['site'])) { resp(true); }
 
 // Limite simples: 1 envio a cada 30s por sessão
+session_set_cookie_params(["httponly" => true, "secure" => true, "samesite" => "Lax"]);
 session_start();
 if (isset($_SESSION['ultimo']) && time() - $_SESSION['ultimo'] < 30) {
     resp(false, 'Aguarde alguns segundos para enviar novamente.');
@@ -52,6 +68,7 @@ $headers = "From: Site Actionbox <" . REMETENTE . ">\r\n"
 
 if (mail(DESTINO, $assunto, $corpo, $headers, '-f' . REMETENTE)) {
     $_SESSION['ultimo'] = time();
+    $marcas[] = time(); @file_put_contents($arq, implode(",", $marcas), LOCK_EX);
     resp(true);
 }
 http_response_code(500);

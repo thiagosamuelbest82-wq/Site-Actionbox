@@ -80,3 +80,9 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Fotos (suas, da pasta IMAGENS SHUTTERSTOCK): Reshop, Equals e Linx ERP em "Visão geral" (foto ao lado do texto, bloco de implantação abaixo). No E-millennium a foto de loja de moda foi trocada pela do centro de distribuição.
 
 - Rodapé: nova coluna "Institucional" (Sobre nós, Cases, Suporte, Contato). "Sobre nós" saiu do menu do cabeçalho em todas as páginas (inclui blog).
+
+## 2026-12-20 - URLs limpas e segurança
+- Links internos sem "index.html": agora apontam para "/" , "/#contato" e "/#solucoes". `/index.html` redireciona (301) para `/` e o domínio sem "www" redireciona para "www".
+- Novo `.htaccess`: sem listagem de pastas, bloqueio de arquivos ocultos/de bastidores, cabeçalhos de segurança (HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP, X-Robots-Tag noai), bloqueio por User-Agent de robôs de treinamento de IA e programas de cópia de site.
+- `robots.txt`: lista de robôs de IA proibidos e `Disallow: /contato.php`.
+- `contato.php`: só aceita envio vindo do próprio site (Origin/Referer), limite de 5 envios/hora por IP, cookie de sessão seguro, cabeçalhos nosniff/no-store.
