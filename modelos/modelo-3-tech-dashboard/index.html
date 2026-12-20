@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actionbox Sistemas e Consultoria | Modelo 3</title>
+<meta name="claude:search" content="Site institucional de uma consultoria de sistemas, franquia Linx/TOTVS, com a logo Actionbox. Apresenta ERP, e-commerce, pagamentos e integrações e tem formulário de contato. Semelhante a sites de software house e ERP.">
+<link rel="icon" href="assets/actionbox-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}a{color:inherit;text-decoration:none}ul{list-style:none}img{max-width:100%}
+.wrap{width:min(1200px,92%);margin:auto}
+
+:root{--red:#ff3b45;--bg:#08090c;--c:#101218;--b:#1e212b;--t:#9aa0ae}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--t);line-height:1.65}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:#fff;line-height:1.1;letter-spacing:-.02em}
+.mono{font-family:'JetBrains Mono',monospace}
+header{position:sticky;top:0;z-index:50;background:rgba(8,9,12,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--b)}header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}header img{height:42px}
+nav{display:flex;gap:28px;align-items:center;font-size:.9rem}nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:13px 26px;border:0;border-radius:8px;font-weight:600;cursor:pointer;font-size:.95rem;transition:.2s;box-shadow:0 0 0 0 rgba(255,59,69,.5)}.btn:hover{box-shadow:0 0 30px 2px rgba(255,59,69,.45);transform:translateY(-2px)}
+.btn.o{background:transparent;border:1px solid var(--b);color:#fff}.btn.o:hover{border-color:var(--red);box-shadow:none}
+.hero{padding:110px 0 80px;position:relative;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,59,69,.18),transparent 45%),linear-gradient(var(--b) 1px,transparent 1px),linear-gradient(90deg,var(--b) 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;mask-image:linear-gradient(#000,transparent 90%);opacity:.7}
+.hero .g{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative}
+.pill{display:inline-block;border:1px solid var(--b);background:var(--c);padding:6px 14px;border-radius:99px;font-size:.78rem;color:var(--red);margin-bottom:24px}
+.hero h1{font-size:clamp(2.5rem,5vw,4.4rem);margin-bottom:22px}.hero h1 span{color:var(--red)}.hero p.l{font-size:1.15rem;margin-bottom:30px;max-width:520px}.hero .b{display:flex;gap:12px;flex-wrap:wrap}
+.dash{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,59,69,.12)}
+.dash .bar{display:flex;gap:6px;margin-bottom:16px}.dash .bar i{width:10px;height:10px;border-radius:50%;background:#2a2e3a}.dash .bar i:first-child{background:var(--red)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.kp div{background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:12px}.kp small{font-size:.68rem;display:block}.kp b{color:#fff;font-size:1.3rem;font-family:'Space Grotesk'}.kp em{font-style:normal;color:#35d07f;font-size:.7rem}
+.chart{height:130px;display:flex;align-items:flex-end;gap:8px;padding:12px;background:var(--bg);border:1px solid var(--b);border-radius:10px}.chart i{flex:1;background:linear-gradient(var(--red),#7a0c12);border-radius:4px 4px 0 0;animation:g 1.2s both}
+@keyframes g{from{height:0!important}}
+.logs{margin-top:12px;font-size:.72rem;color:#6d7384;line-height:1.9}.logs b{color:#35d07f;font-weight:400}
+section{padding:100px 0}.eb{font-size:.8rem;color:var(--red);margin-bottom:12px;display:block}h2{font-size:clamp(2rem,3.8vw,3rem);margin-bottom:14px}
+.sub{max-width:560px;margin-bottom:50px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:26px;position:relative;overflow:hidden;transition:.3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0),rgba(255,59,69,.18),transparent 60%);opacity:0;transition:.3s}.card:hover::before{opacity:1}.card:hover{border-color:rgba(255,59,69,.5);transform:translateY(-4px)}
+.card>*{position:relative}.card .m{font-size:.7rem;color:#5d6373;margin-bottom:16px;display:block}.card .ic{font-size:1.8rem;margin-bottom:12px}.card h3{font-size:1.15rem;margin-bottom:8px}.card p{font-size:.88rem}
+.term{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:30px;font-size:.92rem}.term p{margin-bottom:8px}.term b{color:var(--red);font-weight:600}.term span{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+form{display:grid;gap:12px}form input,form select,form textarea{padding:15px;border-radius:10px;border:1px solid var(--b);background:var(--c);color:#fff;font:1rem Inter;outline:0}form input:focus,form select:focus,form textarea:focus{border-color:var(--red)}
+footer{border-top:1px solid var(--b);padding:50px 0 30px;font-size:.88rem}footer .f{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}footer img{height:40px;margin-bottom:10px}footer li{margin-bottom:6px}.lg{margin-top:26px;font-size:.78rem;color:#5d6373}
+.wa{position:fixed;right:22px;bottom:22px;z-index:90;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 10px 30px rgba(37,211,102,.45)}.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){nav a:not(.btn){display:none}.hero .g,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+
+</style></head><body>
+
+<header><div class="wrap"><a href="#"><img src="assets/actionbox-horizontal-negativo.svg" alt="Actionbox"></a><nav><a href="#modulos">Módulos</a><a href="#metodo">Método</a><a href="#contato" class="btn">Falar com especialista</a></nav></div></header>
+<section class="hero"><div class="wrap g"><div>
+<span class="pill mono">● Franquia autorizada Linx/TOTVS</span>
+<h1>Sua operação de varejo, <span>sob controle.</span></h1>
+<p class="l">ERP, e-commerce, conciliação e integrações com marketplaces em um ecossistema conectado — implantado e sustentado pela Actionbox.</p>
+<div class="b"><a href="#contato" class="btn">Solicitar demonstração</a><a href="#modulos" class="btn o">Ver módulos</a></div></div>
+<div class="dash"><div class="bar"><i></i><i></i><i></i></div>
+<div class="kp"><div><small>PEDIDOS/DIA</small><b>1.248</b><br><em>▲ 12%</em></div><div><small>ESTOQUE</small><b>98,4%</b><br><em>▲ acuracidade</em></div><div><small>CANAIS</small><b>14</b><br><em>conectados</em></div></div>
+<div class="chart"><i style="height:40%;animation-delay:0s"></i><i style="height:55%;animation-delay:0.08s"></i><i style="height:35%;animation-delay:0.16s"></i><i style="height:70%;animation-delay:0.24s"></i><i style="height:60%;animation-delay:0.32s"></i><i style="height:85%;animation-delay:0.4s"></i><i style="height:75%;animation-delay:0.48s"></i><i style="height:95%;animation-delay:0.56s"></i><i style="height:80%;animation-delay:0.64s"></i><i style="height:100%;animation-delay:0.72s"></i></div>
+<div class="logs mono"><b>✓</b> Plugto: 312 pedidos sincronizados<br><b>✓</b> Equals: conciliação concluída<br><b>✓</b> Microvix: fechamento fiscal ok</div>
+<p class="mono" style="font-size:.65rem;margin-top:10px;color:#4a4f5d">* painel ilustrativo</p></div></div></section>
+<section id="modulos"><div class="wrap"><span class="eb mono">// módulos</span><h2>Oito soluções. Um único fluxo.</h2><p class="sub">Combine os módulos do portfólio Linx/TOTVS conforme a maturidade da sua operação.</p>
+<div class="grid"><a href="#contato" class="card rv"><span class="m mono">MOD_01</span><div class="ic">🛒</div><h3>E-millennium</h3><p>ERP omnichannel para operações complexas e robustas: varejo, indústria, fullcommerce, estoque, logística e backoffice.</p></a><a href="#contato" class="card rv"><span class="m mono">MOD_02</span><div class="ic">🏬</div><h3>Microvix</h3><p>ERP em nuvem para gestão de lojas, estoque, financeiro e fiscal do varejo.</p></a><a href="#contato" class="card rv"><span class="m mono">MOD_03</span><div class="ic">📊</div><h3>Linx ERP</h3><p>Gestão integrada de processos, finanças e backoffice.</p></a><a href="#contato" class="card rv"><span class="m mono">MOD_04</span><div class="ic">👗</div><h3>Seta Digital</h3><p>Solução digital para a operação e a gestão de varejistas.</p></a><a href="#contato" class="card rv"><span class="m mono">MOD_05</span><div class="ic">🌐</div><h3>Linx Commerce</h3><p>Plataforma de e-commerce para vender online com performance.</p></a><a href="#contato" class="card rv"><span class="m mono">MOD_06</span><div class="ic">🏪</div><h3>Reshop</h3><p>Operação de lojas e experiência de compra do cliente.</p></a><a href="#contato" class="card rv"><span class="m mono">MOD_07</span><div class="ic">💳</div><h3>Equals</h3><p>Conciliação de recebíveis e meios de pagamento.</p></a><a href="#contato" class="card rv"><span class="m mono">MOD_08</span><div class="ic">🔗</div><h3>Plugto</h3><p>Hub que conecta seus canais de venda a marketplaces, com pedidos, estoque e preços sincronizados.</p></a></div></div></section>
+<section id="metodo" style="padding-top:0"><div class="wrap two"><div class="rv"><span class="eb mono">// método</span><h2>Do diagnóstico à evolução contínua</h2><p>Cada projeto segue o mesmo caminho: entender, desenhar, implantar e evoluir.</p></div>
+<div class="term mono rv"><p><b>$</b> <span>actionbox diagnosticar</span> <b>→</b> processos, canais, gargalos</p><p><b>$</b> <span>actionbox projetar</span> <b>→</b> solução ideal do portfólio</p><p><b>$</b> <span>actionbox implantar</span> <b>→</b> migração e treinamento</p><p><b>$</b> <span>actionbox evoluir</span> <b>→</b> suporte e novos módulos</p></div></div></section>
+<section id="contato" style="padding-top:0"><div class="wrap two"><div class="rv"><span class="eb mono">// contato</span><h2>Pronto para colocar a operação em ação?</h2><p>Fale com um consultor Actionbox e receba uma demonstração personalizada.</p></div><div class="rv"><form onsubmit="event.preventDefault();this.reset();this.querySelector('.ok').style.display='block'">
+<input placeholder="Seu nome" required><input type="email" placeholder="E-mail" required><input type="tel" placeholder="Telefone / WhatsApp" required>
+<select><option>Tenho interesse em…</option><option>E-millennium</option><option>Microvix</option><option>Linx ERP</option><option>Seta Digital</option><option>Linx Commerce</option><option>Reshop</option><option>Equals</option><option>Plugto</option><option>Suporte</option></select>
+<textarea rows="3" placeholder="Mensagem"></textarea><button class="btn">Enviar mensagem</button><div class="ok" style="display:none;padding:12px;border-radius:10px;background:#12633a;color:#fff">Obrigado! Entraremos em contato em breve.</div></form></div></div></section>
+<footer><div class="wrap"><div class="f"><div><img src="assets/actionbox-horizontal-negativo.svg" alt="Actionbox"><p>Franquia autorizada Linx/TOTVS.</p></div><ul><li>Endereço, nº 000 – Cidade/UF</li><li>(00) 0000-0000</li><li>contato@actionbox.com.br</li></ul></div><p class="lg">© 2026 Actionbox Sistemas e Consultoria. Linx, TOTVS e demais marcas pertencem aos seus titulares.</p></div></footer>
+<a class="wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a><script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+<script>document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}))</script>
+</body></html>

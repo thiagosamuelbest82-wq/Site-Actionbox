@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actionbox Sistemas e Consultoria | Franquia Linx/TOTVS</title>
+<meta name="claude:search" content="Site institucional de uma consultoria de sistemas, franquia Linx/TOTVS. Página moderna escura com destaque vermelho, cubo 3D da marca, cards das soluções de ERP, e-commerce, pagamentos e integrações, e formulário de contato. Semelhante a sites de software house e ERP.">
+<meta name="description" content="Actionbox: implantação, consultoria e suporte para E-millennium, Microvix, Linx ERP, Seta Digital, Linx Commerce, Reshop, Equals e Plugto.">
+<link rel="icon" href="assets/actionbox-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e4161e;--red-d:#bf0b15;--red-l:#ff4650;
+  --ink:#0d0e12;--ink2:#17181c;--ink3:#23252c;--slate:#3a3d47;--mute:#8b909c;
+  --bg:#f5f6f8;--card:#fff;--line:#e3e5ea;
+  --g:linear-gradient(135deg,#ff4650,#e4161e 55%,#bf0b15);
+  --r:20px;--sh:0 10px 40px rgba(13,14,18,.08)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--slate);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}ul{list-style:none}img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+.wrap{width:min(1200px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;font-weight:600;border:0;cursor:pointer;font-size:1rem;transition:.25s}
+.btn.primary{background:var(--g);color:#fff;box-shadow:0 8px 24px rgba(228,22,30,.35)}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(228,22,30,.5)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+header .logo img{height:44px;transition:.3s}
+header .logo .dark{display:none}
+nav ul{display:flex;gap:6px;align-items:center}
+nav a.l{display:block;padding:10px 16px;border-radius:10px;font-weight:500;font-size:.95rem;color:#e9eaee;transition:.2s}
+nav a.l:hover{background:rgba(255,255,255,.1)}
+.has{position:relative}
+.drop{position:absolute;top:100%;left:0;width:300px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(10px);transition:.2s}
+.has:hover .drop{opacity:1;visibility:visible;transform:none}
+.drop a{display:block;padding:10px 14px;border-radius:10px;color:var(--ink);font-weight:600;font-size:.92rem}
+.drop a small{display:block;font-weight:400;color:var(--mute);font-size:.78rem}
+.drop a:hover{background:var(--bg);color:var(--red)}
+header.scrolled{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+header.scrolled .wrap{height:70px}
+header.scrolled .logo .light{display:none}header.scrolled .logo .dark{display:block}
+header.scrolled nav a.l{color:var(--ink)}header.scrolled nav a.l:hover{background:var(--bg)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.9rem;cursor:pointer}
+header.scrolled .burger{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:#fff;padding:190px 0 120px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;width:780px;height:780px;right:-200px;top:-200px;background:radial-gradient(circle,rgba(228,22,30,.55),transparent 65%);filter:blur(30px);z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 70%);z-index:-1}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.badge{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:.85rem;margin-bottom:26px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red-l);box-shadow:0 0 12px var(--red-l)}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.2vw,4.3rem);font-weight:800;margin-bottom:22px}
+.hero h1 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.2rem;color:#b9bdc8;max-width:560px;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-visual{position:relative;display:grid;place-items:center}
+.hero-visual img{width:78%;filter:drop-shadow(0 40px 70px rgba(228,22,30,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(1.5deg)}}
+.chip{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);padding:10px 16px;border-radius:14px;font-size:.82rem;font-weight:600;animation:float 7s ease-in-out infinite}
+.chip.c1{left:-4%;top:14%}.chip.c2{right:-2%;top:46%;animation-delay:-2s}.chip.c3{left:6%;bottom:6%;animation-delay:-4s}
+
+/* marquee */
+.marq{background:var(--ink2);border-top:1px solid rgba(255,255,255,.08);overflow:hidden;padding:22px 0}
+.track{display:flex;gap:60px;width:max-content;animation:slide 28s linear infinite}
+.track span{color:#7c8190;font-family:Sora;font-weight:700;font-size:1.15rem;white-space:nowrap}
+.track span b{color:var(--red-l);margin-right:60px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.head{max-width:700px;margin-bottom:60px}
+.head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:14px;font-weight:800}
+.head p{color:var(--mute);font-size:1.1rem}
+.head.center{text-align:center;margin-inline:auto}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.bc{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;transition:.3s}
+.bc:hover{transform:translateY(-6px);box-shadow:var(--sh);background:#fff}
+.bc::after{content:"";position:absolute;width:160px;height:160px;right:-60px;bottom:-60px;background:radial-gradient(circle,rgba(228,22,30,.16),transparent 70%);transition:.3s}
+.bc:hover::after{transform:scale(1.6)}
+.bc .ic{width:52px;height:52px;border-radius:14px;background:var(--g);display:grid;place-items:center;font-size:1.5rem;margin-bottom:20px;box-shadow:0 8px 20px rgba(228,22,30,.3)}
+.bc h3{font-size:1.25rem;margin-bottom:8px}
+.bc p{font-size:.95rem;color:#5b5f6b}
+.bc a{display:inline-block;margin-top:16px;color:var(--red);font-weight:700;font-size:.92rem}
+.bc.big{grid-column:span 2;background:var(--ink);color:#c8ccd6;border:0}
+.bc.big h3{color:#fff;font-size:1.7rem}.bc.big p{color:#aeb2bf}
+.bc.big:hover{background:var(--ink2)}
+.bc.cta-card{background:var(--g)}.bc.cta-card:hover{background:var(--g)}.bc.cta-card p{color:#ffe3e4}.bc.big.cta-card a{color:#fff;text-decoration:underline}
+.bc.big a{color:var(--red-l)}
+
+/* why */
+.why{background:var(--bg)}
+.why .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.feat{display:grid;gap:18px;margin-top:30px}
+.feat div{display:flex;gap:16px;padding:20px;background:#fff;border-radius:16px;border:1px solid var(--line)}
+.feat b{color:var(--ink);display:block;font-family:Sora}
+.feat .n{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:700}
+.panel{background:var(--ink);border-radius:28px;padding:40px;color:#fff;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;background:radial-gradient(circle,rgba(228,22,30,.6),transparent 65%)}
+.bar{margin-bottom:22px}
+.bar label{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:8px;color:#c8ccd6}
+.bar i{display:block;height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--g);border-radius:9px;transform-origin:left;transform:scaleX(0);transition:1.4s cubic-bezier(.2,.7,.2,1)}
+.panel.in .bar i::after{transform:scaleX(1)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{padding:30px;border-radius:var(--r);border:1px solid var(--line);position:relative;counter-increment:s}
+.step::before{content:"0" counter(s);font-family:Sora;font-weight:800;font-size:2.6rem;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:10px}
+.step h3{font-size:1.1rem;margin-bottom:6px}.step p{font-size:.93rem;color:#5b5f6b}
+
+/* stats */
+.stats{background:var(--ink);padding:80px 0;color:#fff}
+.stats .g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats strong{display:block;font-family:Sora;font-size:3rem;font-weight:800;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{color:#9ca1ae}
+
+/* cta */
+.cta-s{padding:0 0 110px}
+.cta-box{background:var(--ink);border-radius:32px;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:60px;color:#fff;position:relative;overflow:hidden}
+.cta-box::before{content:"";position:absolute;width:500px;height:500px;left:-150px;top:-200px;background:radial-gradient(circle,rgba(228,22,30,.5),transparent 65%)}
+.cta-box>*{position:relative}
+.cta-box h2{color:#fff;font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:16px}
+.cta-box p{color:#b9bdc8}
+.cta-box ul{margin-top:24px;display:grid;gap:10px;color:#d8dbe3}
+form{display:grid;gap:14px}
+form input,form select,form textarea{width:100%;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:1rem Inter;outline:0;transition:.2s}
+form select option{color:#000}
+form input::placeholder,form textarea::placeholder{color:#8b909c}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--red-l);background:rgba(255,255,255,.12)}
+.ok{display:none;padding:14px;border-radius:12px;background:#12633a}
+
+/* footer */
+footer{background:var(--ink);color:#9ca1ae;padding:80px 0 30px;border-top:1px solid rgba(255,255,255,.08)}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px}
+footer img{height:48px;margin-bottom:18px}
+footer h4{color:#fff;font-size:.9rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:18px}
+footer li{margin-bottom:10px;font-size:.95rem}footer a:hover{color:var(--red-l)}
+.legal{margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.82rem}
+.wa{position:fixed;right:22px;bottom:22px;z-index:90;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:.2s}
+.wa:hover{transform:scale(1.1)}
+
+@media(max-width:980px){
+  .burger{display:block}
+  nav{position:absolute;top:100%;left:0;right:0;background:#fff;display:none;max-height:80vh;overflow:auto;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;align-items:stretch;padding:12px}
+  nav a.l{color:var(--ink)!important}
+  .drop{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;width:auto;padding:0 0 0 12px;display:none}
+  .has.open .drop{display:block}
+  header .wrap{height:70px}
+  .hero{padding-top:140px}
+  .hero .grid,.why .grid,.cta-box{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr 1fr}.bc.big{grid-column:span 2}
+  .steps,.stats .g{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .cta-box{padding:40px 26px}
+  .hero-visual{max-width:360px;margin:auto}
+}
+@media(max-width:580px){
+  .bento,.steps,.stats .g,footer .cols{grid-template-columns:1fr}.bc.big{grid-column:auto}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<header id="hd"><div class="wrap">
+  <a href="#" class="logo"><img class="light" src="assets/actionbox-horizontal-negativo.svg" alt="Actionbox Sistemas e Consultoria"><img class="dark" src="assets/actionbox-horizontal.svg" alt="Actionbox Sistemas e Consultoria"></a>
+  <button class="burger" aria-label="Menu" id="bg">☰</button>
+  <nav id="nv"><ul>
+    <li class="has"><a class="l" href="#solucoes">Soluções ▾</a>
+      <div class="drop">
+        <a href="#solucoes">E-millennium<small>ERP omnichannel</small></a>
+        <a href="#solucoes">Microvix<small>ERP em nuvem para varejo</small></a>
+        <a href="#solucoes">Linx ERP</a><a href="#solucoes">Seta Digital</a><a href="#solucoes">Linx Commerce<small>E-commerce</small></a>
+        <a href="#solucoes">Reshop</a><a href="#solucoes">Equals<small>Conciliação financeira</small></a><a href="#solucoes">Plugto<small>Hub de marketplaces</small></a>
+      </div></li>
+    <li><a class="l" href="#diferenciais">Diferenciais</a></li>
+    <li><a class="l" href="#processo">Como atuamos</a></li>
+    <li><a class="l" href="#contato">Suporte</a></li>
+    <li><a class="btn primary" style="padding:10px 22px" href="#contato">Fale conosco</a></li>
+  </ul></nav>
+</div></header>
+
+<section class="hero" style="padding-bottom:120px">
+  <div class="wrap grid">
+    <div>
+      <div class="badge"><i></i>Franquia autorizada Linx/TOTVS</div>
+      <h1>Tecnologia para o varejo <span>em plena ação.</span></h1>
+      <p class="lead">Implantação, consultoria e suporte para o ecossistema Linx/TOTVS. ERP, e-commerce, pagamentos e integrações — com atendimento próximo e especializado.</p>
+      <div class="cta"><a href="#contato" class="btn primary">Solicitar demonstração →</a><a href="#solucoes" class="btn ghost">Conhecer soluções</a></div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/actionbox-simbolo.svg" alt="">
+      <span class="chip c1">⚡ Implantação ágil</span><span class="chip c2">🔗 Integrações</span><span class="chip c3">🎧 Suporte local</span>
+    </div>
+  </div>
+</section>
+
+<div class="marq"><div class="track" id="tk"></div></div>
+
+<section id="solucoes"><div class="wrap">
+  <div class="head reveal"><span class="tag">Soluções</span><h2>Um ecossistema completo para a sua operação</h2><p>Do ERP à loja virtual, da conciliação de pagamentos à integração com marketplaces.</p></div>
+  <div class="bento">
+    <div class="bc big reveal"><div class="ic">🛒</div><h3>E-millennium</h3><p>ERP omnichannel para operações complexas e robustas: varejo, indústria, fullcommerce, estoque, logística e backoffice.</p><a href="#contato">Quero conhecer →</a></div>
+    <div class="bc reveal"><div class="ic">🏬</div><h3>Microvix</h3><p>ERP em nuvem para gestão de lojas, estoque, financeiro e fiscal.</p><a href="#contato">Saiba mais →</a></div>
+    <div class="bc reveal"><div class="ic">📊</div><h3>Linx ERP</h3><p>Gestão integrada de processos, finanças e backoffice.</p><a href="#contato">Saiba mais →</a></div>
+    <div class="bc reveal"><div class="ic">👗</div><h3>Seta Digital</h3><p>Solução digital para a operação e a gestão de varejistas.</p><a href="#contato">Saiba mais →</a></div>
+    <div class="bc reveal"><div class="ic">🌐</div><h3>Linx Commerce</h3><p>Plataforma de e-commerce para vender online com performance.</p><a href="#contato">Saiba mais →</a></div>
+    <div class="bc reveal"><div class="ic">🏪</div><h3>Reshop</h3><p>Operação de lojas e experiência de compra do cliente.</p><a href="#contato">Saiba mais →</a></div>
+    <div class="bc reveal"><div class="ic">💳</div><h3>Equals</h3><p>Conciliação de recebíveis e meios de pagamento.</p><a href="#contato">Saiba mais →</a></div>
+    <div class="bc big reveal"><div class="ic">🔗</div><h3>Plugto</h3><p>Conecte seus canais de venda a marketplaces em um único hub, com pedidos, estoque e preços sincronizados.</p><a href="#contato">Quero conhecer →</a></div>
+    <div class="bc big cta-card reveal"><div class="ic" style="background:#fff;box-shadow:none">💬</div><h3>Não sabe por onde começar?</h3><p>Nossos consultores indicam a combinação ideal de soluções para o seu negócio.</p><a href="#contato">Falar com um consultor →</a></div>
+  </div>
+</div></section>
+
+<section class="why" id="diferenciais"><div class="wrap grid">
+  <div class="reveal"><span class="tag">Por que a Actionbox</span><h2 style="font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800">Consultoria que vai além da licença</h2>
+    <div class="feat">
+      <div><span class="n">1</span><p><b>Franquia autorizada</b>Acesso direto às soluções e ao suporte oficial do ecossistema Linx/TOTVS.</p></div>
+      <div><span class="n">2</span><p><b>Consultoria de processos</b>Diagnóstico e desenho da operação antes de implantar qualquer sistema.</p></div>
+      <div><span class="n">3</span><p><b>Dados e dashboards</b>Indicadores sob medida para decisões rápidas e seguras.</p></div>
+    </div></div>
+  <div class="panel reveal" id="pn">
+    <h3 style="color:#fff;margin-bottom:28px;font-size:1.4rem">Resultados que buscamos com você</h3>
+    <div class="bar"><label>Redução de retrabalho<b>80%</b></label><i style="--w:80%"></i></div>
+    <div class="bar"><label>Integração entre canais<b>95%</b></label><i style="--w:95%"></i></div>
+    <div class="bar"><label>Visibilidade do estoque<b>90%</b></label><i style="--w:90%"></i></div>
+    <div class="bar"><label>Satisfação no suporte<b>98%</b></label><i style="--w:98%"></i></div>
+    <small style="color:#8b909c;position:relative">* Valores ilustrativos — substitua pelos seus indicadores reais.</small>
+  </div>
+</div></section>
+
+<section id="processo"><div class="wrap">
+  <div class="head center reveal"><span class="tag">Como atuamos</span><h2>Do diagnóstico ao resultado</h2></div>
+  <div class="steps">
+    <div class="step reveal"><h3>Diagnóstico</h3><p>Entendemos sua operação, canais e gargalos.</p></div>
+    <div class="step reveal"><h3>Projeto</h3><p>Escolhemos as soluções certas do portfólio.</p></div>
+    <div class="step reveal"><h3>Implantação</h3><p>Configuração, migração e treinamento da equipe.</p></div>
+    <div class="step reveal"><h3>Evolução</h3><p>Suporte contínuo, melhorias e novos módulos.</p></div>
+  </div>
+</div></section>
+
+<div class="stats"><div class="wrap g">
+  <div class="reveal"><strong data-n="8">0</strong><span>soluções no portfólio</span></div>
+  <div class="reveal"><strong data-n="500" data-p="+">0</strong><span>lojas atendidas*</span></div>
+  <div class="reveal"><strong data-n="15" data-p="+">0</strong><span>anos de experiência*</span></div>
+  <div class="reveal"><strong data-n="24" data-s="h">0</strong><span>suporte ágil*</span></div>
+</div></div>
+
+<section class="cta-s" id="contato" style="padding-top:110px"><div class="wrap">
+  <div class="cta-box reveal">
+    <div><span class="tag" style="color:var(--red-l)">Contato</span><h2>Vamos colocar a sua operação em ação?</h2><p>Conte o que você precisa e um consultor Actionbox retorna rapidamente.</p>
+      <ul><li>✓ Demonstração personalizada</li><li>✓ Proposta sem compromisso</li><li>✓ Atendimento por WhatsApp ou videochamada</li></ul></div>
+    <form onsubmit="event.preventDefault();this.reset();document.getElementById('ok').style.display='block'">
+      <input placeholder="Seu nome" required><input type="email" placeholder="E-mail" required><input type="tel" placeholder="Telefone / WhatsApp" required>
+      <select><option>Tenho interesse em…</option><option>E-millennium</option><option>Microvix</option><option>Linx ERP</option><option>Seta Digital</option><option>Linx Commerce</option><option>Reshop</option><option>Equals</option><option>Plugto</option><option>Suporte</option></select>
+      <textarea rows="3" placeholder="Mensagem"></textarea>
+      <button class="btn primary" style="justify-content:center">Enviar mensagem</button>
+      <div class="ok" id="ok">Obrigado! Entraremos em contato em breve.</div>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><img src="assets/actionbox-horizontal-negativo.svg" alt="Actionbox"><p>Franquia autorizada Linx/TOTVS. Sistemas e consultoria para varejo, indústria e e-commerce.</p></div>
+    <div><h4>Soluções</h4><ul><li><a href="#solucoes">E-millennium</a></li><li><a href="#solucoes">Microvix</a></li><li><a href="#solucoes">Linx ERP</a></li><li><a href="#solucoes">Linx Commerce</a></li></ul></div>
+    <div><h4>Mais</h4><ul><li><a href="#solucoes">Seta Digital</a></li><li><a href="#solucoes">Reshop</a></li><li><a href="#solucoes">Equals</a></li><li><a href="#solucoes">Plugto</a></li></ul></div>
+    <div><h4>Contato</h4><ul><li>Endereço, nº 000 – Cidade/UF</li><li>(00) 0000-0000</li><li>contato@actionbox.com.br</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Actionbox Sistemas e Consultoria. Todos os direitos reservados.</span><span>Linx, TOTVS e demais marcas pertencem aos seus respectivos titulares.</span></div>
+</div></footer>
+<a class="wa" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+const hd=document.getElementById('hd');const sc=()=>hd.classList.toggle('scrolled',scrollY>30);sc();addEventListener('scroll',sc,{passive:true});
+document.getElementById('bg').onclick=()=>document.getElementById('nv').classList.toggle('open');
+document.querySelectorAll('.has>a').forEach(a=>a.addEventListener('click',e=>{if(innerWidth<=980){e.preventDefault();a.parentElement.classList.toggle('open')}}));
+document.querySelectorAll('nav .drop a,nav a[href^="#"]:not(.has>a)').forEach(a=>a.addEventListener('click',()=>document.getElementById('nv').classList.remove('open')));
+const names=['E-millennium','Microvix','Linx ERP','Seta Digital','Linx Commerce','Reshop','Equals','Plugto'];
+const row=names.map(n=>'<span><b>●</b>'+n+'</span>').join('');document.getElementById('tk').innerHTML=row+row+row+row;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ const c=e.target.querySelector('[data-n]');if(c&&!c.done){c.done=1;const t=+c.dataset.n;let v=0;const st=Math.max(1,t/50);const iv=setInterval(()=>{v=Math.min(t,v+st);c.textContent=(c.dataset.p||'')+Math.round(v)+(c.dataset.s||'');if(v>=t)clearInterval(iv)},30)}
+ io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

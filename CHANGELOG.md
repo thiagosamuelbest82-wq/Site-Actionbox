@@ -1,0 +1,19 @@
+# Changelog – Site Actionbox Sistemas
+
+Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
+Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
+
+## 2026-12-20
+### Rodapé (todas as 18 páginas, raiz e `publicar/`)
+- Coluna **Soluções** agora agrupada por categoria:
+  - ERPs: E-millennium, Linx ERP, Seta Digital, Microvix
+  - Programa de fidelidade: Reshop
+  - Conciliador de cartão: Equals
+  - Emissor de boletos via API: PlugBoleto
+  - Ecommerce e marketplace: Linx Commerce, Plugg.To
+- Coluna **Mais**: Actionbox Intelligence, Consultoria, Diagnóstico empresarial, Sites e aplicativos, Cases, Suporte, Sobre nós, Contato.
+
+### Formulário de contato
+- `index.html`: formulário enviava para lugar nenhum; agora faz POST (fetch) em `contato.php`.
+- `contato.php` (novo): valida os campos, usa campo oculto anti-spam e limite de 1 envio/30 s, e envia e-mail para comercial@actionboxsistemas.com.br via `mail()`. O remetente é site@actionboxsistemas.com.br (o endereço deve existir no domínio).
+- Próximo passo planejado: enviar o lead também para a API do CRM.
