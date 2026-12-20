@@ -45,3 +45,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### Imagens de produto – 2026-12-20
 - microvix.html: tela do painel de faturamento dentro da seção "O que é o Linx Microvix" (sem seção nova). Arquivo em assets/produtos/. Fotos de produto das demais soluções entram do mesmo jeito.
+
+### sobre-nos.html – Ecossistema Linx/TOTVS e Napse – 2026-12-20
+- Nova faixa escura "Faça parte de um ecossistema de sucesso" (credibilidade Linx/TOTVS) com o card "Tecnologia Napse" e o botão "Explore a atuação da Napse" (https://napse.global/, abre em nova aba). Textos adaptados para a voz da Actionbox.
