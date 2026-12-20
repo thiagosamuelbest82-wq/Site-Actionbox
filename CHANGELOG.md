@@ -22,3 +22,7 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - ERPs: E-millennium, Linx ERP, Seta Digital, Microvix
 - Ecommerce e Marketplace: Linx Commerce, Plugg.To
 - Outras soluções: Reshop, Equals, PlugBoleto
+
+### Seção "Por que a Actionbox" (index) – 2026-12-20
+- Título: "Ajudamos a sua empresa a organizar os processos".
+- Os 5 itens agora ficam em 2 colunas (o 5º ocupa a linha inteira); em celular voltam para 1 coluna.
