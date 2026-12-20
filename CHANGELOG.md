@@ -39,3 +39,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### Menu Soluções (index) – descrições curtas – 2026-12-20
 - E-millennium: ERP omnichannel; Microvix: ERP em nuvem para lojas e redes; Seta Digital: ERP especialista para lojas de calçados; Linx ERP: Gestão empresarial completa; Linx Commerce: E-commerce completo para varejo; Plugg.To: Hub de integração com marketplaces; Reshop: Fidelidade, cashback e promoções; Equals: Conciliação de cartões e financeiro; PlugBoleto: API para emissão de boletos.
+
+### Backup e documentação – 2026-12-20
+- Criado backup/site-no-ar-2026-12-20/ (site público como estava no ar) e README.md com estrutura, forma de publicar, formulário e pendências.
