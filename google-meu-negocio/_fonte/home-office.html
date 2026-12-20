@@ -1,0 +1,69 @@
+<!DOCTYPE html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{width:1600px;height:900px;overflow:hidden}
+body{position:relative;font-family:Inter,'Segoe UI',sans-serif;background:linear-gradient(#eceff4,#dde2ea 62%)}
+.abs{position:absolute}
+/* parede */
+.frame{left:200px;top:40px;width:190px;height:200px;background:#fff;border:12px solid #23252c;border-radius:6px;box-shadow:0 14px 30px rgba(13,14,18,.18);display:grid;place-items:center}
+.frame img{width:92px}
+.frame2{left:1230px;top:90px;width:190px;height:130px;background:#0d0e12;border:10px solid #c8935a;border-radius:4px;box-shadow:0 14px 30px rgba(13,14,18,.18);padding:14px;color:#fff;font:700 15px Sora,sans-serif;line-height:1.3}
+.frame2 b{color:#ff4650}
+.shelf{left:1180px;top:290px;width:300px;height:14px;background:#b88150;border-radius:3px;box-shadow:0 10px 18px rgba(13,14,18,.2)}
+.book{bottom:0;width:26px;border-radius:3px 3px 0 0}
+/* mesa */
+.desk{left:0;right:0;top:640px;height:150px;background:linear-gradient(#d9a46c,#c48b52);box-shadow:0 -2px 0 #e7bb8a inset}
+.deskfront{left:0;right:0;top:790px;height:110px;background:linear-gradient(#8a5b33,#6f4725)}
+.shadow{background:rgba(60,35,10,.28);filter:blur(10px);border-radius:50%}
+/* notebooks */
+.lap{width:620px}
+.screen{position:relative;height:385px;background:#15161a;border-radius:20px 20px 6px 6px;padding:14px 14px 18px;box-shadow:0 2px 0 #3a3d47 inset}
+.disp{position:relative;width:100%;height:100%;background:#fff;border-radius:6px;overflow:hidden}
+.base{height:22px;background:linear-gradient(#d7dae0,#a9adb7);border-radius:0 0 40px 40px;margin:0 -50px;box-shadow:0 10px 16px rgba(40,25,10,.3)}
+.base::after{content:"";display:block;width:110px;height:7px;background:#8e929d;border-radius:0 0 12px 12px;margin:0 auto}
+.bar{height:24px;background:#eef0f4;display:flex;align-items:center;gap:6px;padding:0 10px}
+.bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar u{margin-left:12px;flex:1;height:13px;border-radius:7px;background:#fff;text-decoration:none;font:600 9px Inter;color:#6b7080;padding:1px 9px}
+.mx{display:flex;height:calc(100% - 24px);background:linear-gradient(120deg,#fff 40%,#fff1f1)}
+.mx .t{flex:1;padding:30px 0 0 30px}.mx h2{font:800 33px/1.05 Sora;color:#0d0e12}.mx p{margin-top:12px;font:500 14px/1.4 Inter;color:#3a3d47;max-width:230px}
+.mx .btn{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#ff4650,#bf0b15);color:#fff;font:700 13px Inter;padding:10px 18px;border-radius:9px}
+.mx img{width:290px;align-self:center;margin-right:8px}
+.ai{background:#0d0e12;height:calc(100% - 24px);position:relative}.ai img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* papéis */
+.paper{background:#fff;border-radius:3px;box-shadow:0 6px 14px rgba(60,35,10,.35);padding:14px;transform-origin:center}
+.paper h4{font:700 11px Inter;color:#23252c;margin-bottom:8px;letter-spacing:.04em;text-transform:uppercase}
+.bars{display:flex;align-items:flex-end;gap:7px;height:78px;border-bottom:2px solid #d5d8de}.bars i{flex:1;background:linear-gradient(#ff4650,#bf0b15);border-radius:3px 3px 0 0}.bars i.g{background:#8b909c}
+.ln{height:6px;background:#e1e4ea;border-radius:3px;margin-top:7px}
+.kpi{display:flex;gap:10px;margin-top:10px}.kpi div{flex:1;background:#f3f4f7;border-radius:5px;padding:6px 8px;font:700 15px Sora;color:#0d0e12}.kpi span{display:block;font:500 8px Inter;color:#6b7080}
+/* objetos */
+.mug{left:1330px;top:642px;width:70px;height:78px;background:#fff;border-radius:6px 6px 16px 16px;box-shadow:0 8px 12px rgba(60,35,10,.35)}
+.mug::before{content:"";position:absolute;right:-20px;top:14px;width:26px;height:34px;border:8px solid #fff;border-left:0;border-radius:0 18px 18px 0}
+.mug::after{content:"";position:absolute;left:8px;right:8px;top:7px;height:10px;border-radius:50%;background:#5a3418}
+.pot{left:1400px;top:150px;width:0}
+</style>
+<div class="abs frame"><img src="../../assets/actionbox-simbolo.svg"></div>
+<div class="abs frame2">Resultado do mês<br><b>▲ vendas</b> · metas<br>no verde</div>
+
+<!-- planta -->
+<svg class="abs" style="left:1420px;top:470px" width="150" height="160" viewBox="0 0 150 160"><g fill="#3f9a5a"><ellipse cx="75" cy="60" rx="14" ry="48"/><ellipse cx="45" cy="75" rx="13" ry="40" transform="rotate(-35 45 75)"/><ellipse cx="105" cy="75" rx="13" ry="40" transform="rotate(35 105 75)"/><ellipse cx="25" cy="100" rx="11" ry="30" transform="rotate(-62 25 100)" fill="#2f7f48"/><ellipse cx="125" cy="100" rx="11" ry="30" transform="rotate(62 125 100)" fill="#2f7f48"/></g><path d="M40 120h70l-8 40H48z" fill="#ff4650"/></svg>
+<div class="abs desk"></div><div class="abs deskfront"></div>
+<!-- luminária -->
+<svg class="abs" style="left:40px;top:340px" width="150" height="320" viewBox="0 0 150 320"><ellipse cx="60" cy="300" rx="48" ry="12" fill="#23252c"/><path d="M60 300L40 150L110 60" stroke="#23252c" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 40l50 38-30 26-38-48z" fill="#ff4650"/><path d="M118 96l60 28" stroke="#ffe9a8" stroke-opacity=".0"/></svg>
+<div class="abs shadow" style="left:150px;top:640px;width:700px;height:40px"></div>
+<div class="abs shadow" style="left:840px;top:640px;width:700px;height:40px"></div>
+<!-- notebook 1: site Microvix -->
+<div class="abs lap" style="left:130px;top:262px"><div class="screen"><div class="disp">
+ <div class="bar"><i></i><i></i><i></i><u>actionboxsistemas.com.br/microvix.html</u></div>
+ <div class="mx"><div class="t"><h2>Linx<br>Microvix</h2><p>O sistema de gestão para lojas, redes e franquias.</p><span class="btn">Solicitar demonstração →</span></div><img src="../../assets/produtos/microvix-hero.png"></div>
+</div></div><div class="base"></div></div>
+<!-- notebook 2: Actionbox Intelligence -->
+<div class="abs lap" style="left:850px;top:262px"><div class="screen"><div class="disp">
+ <div class="bar"><i></i><i></i><i></i><u>Actionbox Intelligence · Painel</u></div>
+ <div class="ai"><img src="../../assets/intelligence/modo-monitor-tv.webp"></div>
+</div></div><div class="base"></div></div>
+<!-- papéis -->
+<div class="abs paper" style="left:420px;top:676px;width:300px;transform:rotate(-5deg) skewX(-14deg) scaleY(.7)"><h4>Resultado por loja</h4><div class="bars"><i style="height:35%"></i><i class="g" style="height:50%"></i><i style="height:62%"></i><i class="g" style="height:48%"></i><i style="height:80%"></i><i style="height:95%"></i></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+<div class="abs paper" style="left:760px;top:690px;width:290px;transform:rotate(4deg) skewX(-14deg) scaleY(.7)"><h4>Indicadores do mês</h4><div class="kpi"><div>+18%<span>vendas</span></div><div>R$ 86k<span>ticket</span></div><div>94%<span>meta</span></div></div><div class="ln" style="margin-top:12px"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:75%"></div></div>
+<div class="abs paper" style="left:1060px;top:678px;width:230px;transform:rotate(-2deg) skewX(-14deg) scaleY(.7)"><h4>DRE · resumo</h4><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:55%"></div><div class="ln" style="width:90%"></div></div>
+<div class="abs mug"></div>
+<!-- caneta -->
+<div class="abs" style="left:1090px;top:800px;width:150px;height:7px;background:#ff4650;border-radius:4px;transform:rotate(-12deg);box-shadow:0 4px 5px rgba(60,35,10,.35)"></div>

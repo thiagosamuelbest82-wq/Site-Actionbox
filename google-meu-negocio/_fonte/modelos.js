@@ -1,0 +1,55 @@
+const fs=require('fs'),cp=require('child_process'),path=require('path');
+const here=path.resolve(__dirname,'..');const out=path.join(here,'modelos-imagens');
+const E='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+let base=fs.readFileSync(path.join(__dirname,'home-office.html'),'utf8');
+base=base.replace('<div class="abs frame">','<div id="scene"><div class="abs frame">').replace('<div class="abs" style="left:1090px;top:800px;width:150px;height:7px;background:#ff4650;border-radius:4px;transform:rotate(-12deg);box-shadow:0 4px 5px rgba(60,35,10,.35)"></div>','<div class="abs" style="left:1090px;top:800px;width:150px;height:7px;background:#ff4650;border-radius:4px;transform:rotate(-12deg);box-shadow:0 4px 5px rgba(60,35,10,.35)"></div></div>');
+base=base.replace('class="abs lap" style="left:130px','id="l1" class="abs lap" style="left:130px').replace('class="abs lap" style="left:850px','id="l2" class="abs lap" style="left:850px');
+const css=(c,w=1600,h=900,extra='')=>`<style>${c}</style>`;
+const V=[
+['01-claro-classico','Claro clássico',1600,900,''],
+['02-noite','Noite (tema escuro da marca)',1600,900,'body{background:radial-gradient(900px 500px at 85% 0,rgba(228,22,30,.35),transparent 60%),linear-gradient(#0d0e12,#17181c)}.desk{background:linear-gradient(#6b452a,#4f321d);box-shadow:none}.deskfront{background:linear-gradient(#3a2414,#2a190d)}.frame{background:#17181c;border-color:#3a3d47}.frame2{border-color:#6b452a}.screen{box-shadow:0 0 60px rgba(255,70,80,.25)}'],
+['03-entardecer','Entardecer quente',1600,900,'body{background:linear-gradient(#ffe2c0,#f3a977 70%)}.desk{background:linear-gradient(#c98348,#a96a37)}.deskfront{background:linear-gradient(#7a4a24,#5d3719)}.frame2{border-color:#a96a37}'],
+['04-verde-sage','Verde sálvia, minimalista',1600,900,'body{background:linear-gradient(#e6eee4,#cfdccd 70%)}.desk{background:linear-gradient(#ecd3a4,#dcbb82)}.deskfront{background:linear-gradient(#b8935a,#9c7a45)}.frame2{border-color:#dcbb82}'],
+['05-azul-tech','Azul tecnologia',1600,900,'body{background:linear-gradient(#dfe9fb,#bccdee 70%)}.desk{background:linear-gradient(#d4b48c,#bd9a6f)}.deskfront{background:linear-gradient(#7d5c3c,#614527)}.frame{border-color:#1e3a8a}'],
+['06-monitor-grande','Monitor grande + notebook',1600,900,'#l2{left:820px!important;top:200px!important;width:680px!important}#l2 .screen{height:420px;border-radius:14px;padding:12px}#l2 .base{width:150px;height:96px;margin:0 auto;border-radius:0;background:linear-gradient(90deg,#9ea2ad,#d7dae0,#9ea2ad);box-shadow:none;clip-path:polygon(35% 0,65% 0,70% 100%,30% 100%)}#l2 .base::after{display:none}#l2::after{content:"";display:block;width:260px;height:14px;margin:-4px auto 0;background:linear-gradient(#d7dae0,#9ea2ad);border-radius:8px;position:relative;top:0}'],
+['07-close-aproximado','Close aproximado',1600,900,'#scene{transform:scale(1.16);transform-origin:50% 78%;width:1600px;height:900px}'],
+['08-papeis-em-destaque','Papéis e resultados em destaque',1600,900,'#l1,#l2{transform:scale(.8);transform-origin:50% 100%}.paper{scale:1.3}'],
+['09-quadrado-redes','Quadrado para redes sociais',1080,1080,'html,body{width:1080px;height:1080px}body{background:#0d0e12}#scene{position:absolute;left:0;top:340px;width:1600px;height:900px;transform:scale(.675);transform-origin:top left}#cap{position:absolute;left:60px;top:70px;right:60px;color:#fff;font:800 62px/1.08 Sora,sans-serif;letter-spacing:-.02em}#cap b{color:#ff4650}#cap small{display:block;margin-top:18px;font:600 26px Inter,sans-serif;color:#c9ccd4;letter-spacing:0}'],
+];
+function render(file,w,h,html){const f=path.join(__dirname,'_m.html');fs.writeFileSync(f,html);cp.execFileSync(E,['--headless=new','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1','--window-size='+w+','+h,'--virtual-time-budget=9000','--allow-file-access-from-files','--screenshot='+path.join(out,file+'.png'),'file:///'+f.replace(/\\/g,'/')],{stdio:'ignore'});fs.unlinkSync(f)}
+for(const [id,nome,w,h,c] of V){
+  let html=base.replace('</style>',c+'</style>');
+  if(id.startsWith('09'))html=html.replace('<div id="scene">','<div id="cap">Seu varejo organizado,<br><b>do ERP ao resultado.</b><small>Franquia autorizada Linx/TOTVS · Actionbox</small></div><div id="scene">');
+  render(id,w,h,html);
+}
+// 10: vista de cima
+const top=`<!DOCTYPE html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Sora:wght@700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0}html,body{width:1600px;height:900px;overflow:hidden}body{position:relative;background:repeating-linear-gradient(90deg,#d6a36a 0 140px,#cf9a5f 140px 142px,#d9a86f 142px 300px,#cf9a5f 300px 302px);font-family:Inter,sans-serif}
+.a{position:absolute}.lt{width:560px;border-radius:14px;box-shadow:0 22px 34px rgba(50,30,10,.4)}
+.sc{background:#15161a;border-radius:14px 14px 0 0;padding:12px;height:350px}.d{background:#fff;height:100%;border-radius:5px;overflow:hidden;position:relative}
+.kb{height:210px;background:linear-gradient(#c9ccd4,#b4b8c2);border-radius:0 0 14px 14px;padding:22px 30px;display:grid;grid-template-columns:repeat(14,1fr);gap:6px;align-content:start}.kb i{height:26px;background:#2a2c34;border-radius:5px}.tp{grid-column:5/11;height:70px!important;background:#aeb2bd!important;margin-top:14px}
+.p{background:#fff;border-radius:3px;box-shadow:0 8px 16px rgba(50,30,10,.4);padding:14px}.p h4{font:700 11px Inter;text-transform:uppercase;color:#23252c;margin-bottom:8px}
+.b{display:flex;align-items:flex-end;gap:7px;height:90px;border-bottom:2px solid #d5d8de}.b i{flex:1;background:linear-gradient(#ff4650,#bf0b15);border-radius:3px 3px 0 0}.b i.g{background:#8b909c}
+.l{height:6px;background:#e1e4ea;border-radius:3px;margin-top:8px}
+.mx{display:flex;height:100%;background:linear-gradient(120deg,#fff 40%,#fff1f1)}.mx .t{flex:1;padding:28px 0 0 28px}.mx h2{font:800 30px/1.05 Sora;color:#0d0e12}.mx p{margin-top:10px;font:500 13px/1.4 Inter;color:#3a3d47;max-width:200px}.mx img{width:250px;align-self:center}
+.ai img{width:100%;height:100%;object-fit:cover;object-position:top}
+</style>
+<div class="a lt" style="left:70px;top:70px;transform:rotate(-2deg)"><div class="sc"><div class="d"><div class="mx"><div class="t"><h2>Linx<br>Microvix</h2><p>O sistema de gestão para lojas, redes e franquias.</p></div><img src="../../assets/produtos/microvix-hero.png"></div></div></div><div class="kb">${'<i></i>'.repeat(42)}<i class="tp"></i></div></div>
+<div class="a lt" style="left:680px;top:90px;transform:rotate(2deg)"><div class="sc"><div class="d ai"><img src="../../assets/intelligence/modo-monitor-tv.webp"></div></div><div class="kb">${'<i></i>'.repeat(42)}<i class="tp"></i></div></div>
+<div class="a p" style="left:1290px;top:80px;width:250px;transform:rotate(5deg)"><h4>Resultado por loja</h4><div class="b"><i style="height:35%"></i><i class="g" style="height:50%"></i><i style="height:65%"></i><i class="g" style="height:48%"></i><i style="height:85%"></i></div><div class="l"></div><div class="l" style="width:70%"></div></div>
+<div class="a p" style="left:1250px;top:360px;width:290px;transform:rotate(-4deg)"><h4>Indicadores do mês</h4><div style="display:flex;gap:10px"><div style="flex:1;background:#f3f4f7;border-radius:5px;padding:7px 9px;font:700 17px Sora">+18%</div><div style="flex:1;background:#f3f4f7;border-radius:5px;padding:7px 9px;font:700 17px Sora">94%</div></div><div class="l" style="margin-top:12px"></div><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div></div>
+<div class="a p" style="left:900px;top:640px;width:330px;transform:rotate(3deg)"><h4>DRE · resumo</h4><div class="l"></div><div class="l" style="width:85%"></div><div class="l"></div><div class="l" style="width:60%"></div><div class="l" style="width:90%"></div></div>
+<div class="a p" style="left:480px;top:690px;width:320px;transform:rotate(-3deg)"><h4>Metas · semana</h4><div class="b" style="height:70px"><i class="g" style="height:40%"></i><i style="height:60%"></i><i class="g" style="height:50%"></i><i style="height:90%"></i><i style="height:75%"></i><i style="height:100%"></i></div><div class="l"></div></div>
+<div class="a" style="left:1300px;top:690px;width:120px;height:120px;border-radius:50%;background:#fff;box-shadow:0 10px 16px rgba(50,30,10,.45)"><div style="margin:14px;width:92px;height:92px;border-radius:50%;background:#5a3418;box-shadow:inset 0 0 0 5px #3d2210"></div></div>
+<div class="a" style="left:1400px;top:700px;width:55px;height:26px;border:12px solid #fff;border-left:0;border-radius:0 20px 20px 0;transform:rotate(0deg)"></div>
+<div class="a" style="left:60px;top:690px;width:130px;height:200px;background:#17181c;border-radius:20px;box-shadow:0 14px 20px rgba(50,30,10,.45);transform:rotate(-10deg);border:6px solid #2a2c34"><div style="margin:8px;height:176px;border-radius:10px;background:linear-gradient(160deg,#ff4650,#bf0b15)"></div></div>
+<div class="a" style="left:230px;top:770px;width:200px;height:8px;background:#ff4650;border-radius:4px;transform:rotate(-18deg);box-shadow:0 4px 6px rgba(50,30,10,.4)"></div>
+<svg class="a" style="left:1440px;top:560px" width="160" height="180" viewBox="0 0 160 180"><g fill="#3f9a5a" opacity=".95"><ellipse cx="80" cy="50" rx="16" ry="48"/><ellipse cx="50" cy="75" rx="15" ry="42" transform="rotate(-50 50 75)"/><ellipse cx="110" cy="75" rx="15" ry="42" transform="rotate(50 110 75)"/><ellipse cx="62" cy="110" rx="14" ry="36" transform="rotate(-130 62 110)" fill="#2f7f48"/><ellipse cx="100" cy="110" rx="14" ry="36" transform="rotate(130 100 110)" fill="#2f7f48"/></g><circle cx="80" cy="80" r="14" fill="#ff4650"/></svg>`;
+render('10-vista-de-cima',1600,900,top);
+// folha comparativa
+const files=fs.readdirSync(out).filter(f=>/^\d\d-.*\.png$/.test(f)).sort();
+const nomes=Object.fromEntries(V.map(v=>[v[0],v[1]]));nomes['10-vista-de-cima']='Vista de cima (flat lay)';
+const sheet=`<!DOCTYPE html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{width:1800px;background:#0d0e12;font-family:Inter,'Segoe UI',sans-serif;padding:30px;color:#fff}h1{font-size:30px;margin-bottom:20px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.c{background:#17181c;border-radius:14px;padding:12px}.c img{width:100%;height:290px;object-fit:contain;background:#0d0e12;border-radius:8px;display:block}.c b{display:block;margin-top:10px;font-size:20px}</style><h1>Modelos de imagem · Actionbox home office</h1><div class="g">${files.map(f=>`<div class="c"><img src="modelos-imagens/${f}"><b>${f.slice(0,2)} · ${nomes[f.replace('.png','')]||''}</b></div>`).join('')}</div>`;
+const sf=path.join(here,'_comparativo.html');fs.writeFileSync(sf,sheet);
+cp.execFileSync(E,['--headless=new','--disable-gpu','--hide-scrollbars','--force-device-scale-factor=1','--window-size=1800,1650','--virtual-time-budget=6000','--allow-file-access-from-files','--screenshot='+path.join(here,'comparativo-modelos.png'),'file:///'+sf.replace(/\\/g,'/')],{stdio:'ignore'});fs.unlinkSync(sf);
+console.log(files.length,'modelos');
