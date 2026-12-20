@@ -60,3 +60,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### Microvix – banner principal – 2026-12-20
 - Imagem 01 (notebook + celular com painel de faturamento) no banner da página microvix.html (assets/produtos/microvix-hero.png). Desktop: ao lado do texto; celular: abaixo dos botões.
+
+### Microvix Vision e VisioLens – 2026-12-20
+- Nova página microvix-vision.html (ERP/PDV para óticas + aplicativo VisioLens), com conteúdo do material oficial da Linx, imagens, FAQ e dados estruturados. Adicionada ao menu Soluções (ERPs) e ao rodapé de todas as páginas, e ao sitemap.
