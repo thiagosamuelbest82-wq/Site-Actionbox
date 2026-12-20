@@ -30,3 +30,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 ### Painel "Resultados que buscamos com você" (index) – 2026-12-20
 - Redução de retrabalho 98%, Integração entre canais 100%, Satisfação do suporte 92% (Visibilidade do estoque segue 90%).
 - Removida a frase "Valores ilustrativos".
+
+### Menu Soluções (cabeçalho) – 2026-12-20
+- Agora igual ao rodapé: ERPs, Ecommerce e Marketplace e Outras soluções (Reshop, Equals, PlugBoleto), nas 18 páginas.
