@@ -71,3 +71,5 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Banner do Microvix Vision: logo da Linx removida da imagem.
 
 - Microvix: em "O que é o Linx Microvix", imagem ao lado do texto e o bloco "Implantação com a Actionbox" abaixo (largura total).
+
+- Microvix: título do banner em 2 linhas; imagem do banner reposicionada (canto inferior direito, 36% da largura) para não sobrepor o texto.
