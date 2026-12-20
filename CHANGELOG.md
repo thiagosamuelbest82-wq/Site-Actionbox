@@ -63,3 +63,7 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### Microvix Vision e VisioLens – 2026-12-20
 - Nova página microvix-vision.html (ERP/PDV para óticas + aplicativo VisioLens), com conteúdo do material oficial da Linx, imagens, FAQ e dados estruturados. Adicionada ao menu Soluções (ERPs) e ao rodapé de todas as páginas, e ao sitemap.
+
+### Menu – 2026-12-20
+- Ordem do menu: Sobre nós, Soluções, Serviços, Cases, Blog, Suporte (todas as páginas e o blog).
+- Menu Soluções abre na horizontal, em 3 colunas (ERPs, Ecommerce e Marketplace, Outras soluções). No celular continua em lista.
