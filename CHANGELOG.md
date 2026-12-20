@@ -57,3 +57,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 ### Blog, lote 2 – 2026-12-20
 - +24 artigos originais (total 36), incluindo as categorias Ship from store e Prateleira Infinita. Sitemap com 55 URLs.
 - Pacote de publicação pronto (blog-publish2.tgz, fora do repositório); publicação na Hostinger pendente de novo login do conector.
+
+### Microvix – banner principal – 2026-12-20
+- Imagem 01 (notebook + celular com painel de faturamento) no banner da página microvix.html (assets/produtos/microvix-hero.png). Desktop: ao lado do texto; celular: abaixo dos botões.
