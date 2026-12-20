@@ -67,3 +67,5 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 ### Menu – 2026-12-20
 - Ordem do menu: Sobre nós, Soluções, Serviços, Cases, Blog, Suporte (todas as páginas e o blog).
 - Menu Soluções abre na horizontal, em 3 colunas (ERPs, Ecommerce e Marketplace, Outras soluções). No celular continua em lista.
+
+- Banner do Microvix Vision: logo da Linx removida da imagem.
