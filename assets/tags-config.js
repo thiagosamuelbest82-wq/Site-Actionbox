@@ -4,4 +4,4 @@
    gtm : ID do Google Tag Manager  (ex.: "GTM-ABC1234")   <- recomendado
    ga4 : ID do Google Analytics 4  (ex.: "G-ABCDE12345")  <- use só se NÃO usar o GTM
    Não coloque os dois para o mesmo evento, senão as visitas contam em dobro. */
-window.ACTIONBOX_TAGS = { gtm: "", ga4: "" };
+window.ACTIONBOX_TAGS = { gtm: "GTM-NJMN4D9Z", ga4: "" };
