@@ -69,3 +69,5 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 - Menu Soluções abre na horizontal, em 3 colunas (ERPs, Ecommerce e Marketplace, Outras soluções). No celular continua em lista.
 
 - Banner do Microvix Vision: logo da Linx removida da imagem.
+
+- Microvix: em "O que é o Linx Microvix", imagem ao lado do texto e o bloco "Implantação com a Actionbox" abaixo (largura total).
