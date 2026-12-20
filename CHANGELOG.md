@@ -26,3 +26,7 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 ### Seção "Por que a Actionbox" (index) – 2026-12-20
 - Título: "Ajudamos a sua empresa a organizar os processos".
 - Os 5 itens agora ficam em 2 colunas (o 5º ocupa a linha inteira); em celular voltam para 1 coluna.
+
+### Painel "Resultados que buscamos com você" (index) – 2026-12-20
+- Redução de retrabalho 98%, Integração entre canais 100%, Satisfação do suporte 92% (Visibilidade do estoque segue 90%).
+- Removida a frase "Valores ilustrativos".
