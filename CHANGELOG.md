@@ -36,3 +36,6 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### microvix.html – 2026-12-20
 - "Soluções que funcionam junto com o Microvix": incluído o card do Equals (4 cards em linha no desktop).
+
+### Menu Soluções (index) – descrições curtas – 2026-12-20
+- E-millennium: ERP omnichannel; Microvix: ERP em nuvem para lojas e redes; Seta Digital: ERP especialista para lojas de calçados; Linx ERP: Gestão empresarial completa; Linx Commerce: E-commerce completo para varejo; Plugg.To: Hub de integração com marketplaces; Reshop: Fidelidade, cashback e promoções; Equals: Conciliação de cartões e financeiro; PlugBoleto: API para emissão de boletos.
