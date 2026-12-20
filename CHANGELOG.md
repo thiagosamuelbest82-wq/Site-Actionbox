@@ -48,3 +48,8 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ### sobre-nos.html – Ecossistema Linx/TOTVS e Napse – 2026-12-20
 - Nova faixa escura "Faça parte de um ecossistema de sucesso" (credibilidade Linx/TOTVS) com o card "Tecnologia Napse" e o botão "Explore a atuação da Napse" (https://napse.global/, abre em nova aba). Textos adaptados para a voz da Actionbox.
+
+### Blog – 2026-12-20
+- Novo blog (blog.html + blog/*.html, 12 artigos originais) sobre varejo, ERP, PDV, promoções, OMS e omnichannel. Temas inspirados nas categorias do mercado; textos próprios, escritos para SEO e ligados às soluções da Actionbox (não é cópia de nenhum site). Capas em SVG originais (assets/blog/). CSS compartilhado em assets/blog/blog.css.
+- SEO por artigo: title, description, canonical, Open Graph/Twitter, JSON-LD (BlogPosting + BreadcrumbList), H1 único, links internos para as soluções. URLs adicionadas ao sitemap.xml.
+- Link "Blog" no menu das 18 páginas.
