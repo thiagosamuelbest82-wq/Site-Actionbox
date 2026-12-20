@@ -25,6 +25,10 @@ No ar em: https://actionboxsistemas.com.br
 
 O SEO técnico está publicado. A configuração do Google (Search Console, GA4, Tag Manager, Meu Negócio, Bing) está listada em [`TAREFAS-GOOGLE.md`](TAREFAS-GOOGLE.md).
 
+## Material do Google Meu Negócio
+
+Pasta `google-meu-negocio/`: logo, capa, galeria de serviços, ilustrações, textos de serviços e arquivos de origem (`_fonte/`). Não vai para o site (fica fora de `publicar/`).
+
 ## Estrutura do repositório
 
 ```

@@ -5,7 +5,7 @@ Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao pub
 
 ## 2026-12-20 – Menu: Intelligence e Sites e aplicativos voltam às páginas originais
 - O commit 90148c7 tinha trocado, no menu Serviços de todas as páginas, o link de Actionbox Intelligence (→ intelligence.actionboxsistemas.com.br) e de Sites e aplicativos (→ sitescorporativos...) pelas landing pages. Voltaram para `actionbox-intelligence.html` e `desenvolvimento-de-sites-e-aplicativos.html`. Publicado.
-- As landing pages (pasta `landing-pages/`) não foram alteradas; ficam para avaliação uma a uma. Itens novos de menu que levam a landings (Calçados, Confecções, Moda, Óticas, Marketing e fidelização) continuam como estavam.
+- As landing pages (pasta `landing-pages/`) não foram alteradas; ficam para avaliação uma a uma. Itens novos de menu que levam a landings (Calçados, Confecções, Moda, Óticas, Marketing e fidelização) continuam como estavam. Decisão do responsável: manter as landing pages no menu de segmentos.
 
 ## 2026-12-20 – Vídeos maiores e Seja Finder no rodapé
 - `cases.html`: vídeos maiores no desktop (área de 1360 px; destaque 1,5fr/0,7fr). Mobile inalterado.
