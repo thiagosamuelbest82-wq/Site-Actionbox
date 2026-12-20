@@ -3,6 +3,9 @@
 Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
 Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
 
+## 2026-12-20 – Linx Commerce: marcas e segmentos
+- `linx-commerce.html`: nova seção "Marcas que vendem com o Linx Commerce" (11 logos em `assets/clientes/linx-commerce/`, fonte: linxcommerce.com.br) e cards de Farmacêutico, Automotivo e Supermercados detalhados. Publicado no ar.
+
 ## 2026-12-20 – Meta descriptions e pausa do site
 - 16 meta descriptions reescritas (125 a 155 caracteres) em description, og:description e twitter:description; texto visível intocado. Publicado no ar.
 - Site pausado. Configuração do Google será feita internamente: ver `TAREFAS-GOOGLE.md` (inclui pendência: liberar GA/GTM na CSP do `.htaccess`).
