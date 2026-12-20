@@ -3,6 +3,17 @@
 Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
 Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
 
+## 2026-12-20 – Meta descriptions e pausa do site
+- 16 meta descriptions reescritas (125 a 155 caracteres) em description, og:description e twitter:description; texto visível intocado. Publicado no ar.
+- Site pausado. Configuração do Google será feita internamente: ver `TAREFAS-GOOGLE.md` (inclui pendência: liberar GA/GTM na CSP do `.htaccess`).
+- Próximo projeto: Actionbox Services.
+
+## 2026-12-20 – SEO técnico (todas as 56 páginas, raiz e publicar/)
+- Social: og:image:width/height/alt e twitter:title/description/image/card em todas as páginas (suporte.html ganhou og:image).
+- Home: JSON-LD unificado (@graph) com Organization/ProfessionalService (telefone, e-mail, sameAs, contactPoint) + WebSite.
+- Desempenho: Google Fonts sem bloquear renderização; loading="lazy" nas imagens abaixo da dobra.
+- Novo 404.html (noindex) + ErrorDocument; .htaccess com compressão e cache de assets.
+
 ## 2026-12-20
 ### Rodapé (todas as 18 páginas, raiz e `publicar/`)
 - Coluna **Soluções** agora agrupada por categoria:

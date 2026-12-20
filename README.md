@@ -21,6 +21,10 @@ No ar em: https://actionboxsistemas.com.br
 | Serviços | `actionbox-intelligence.html`, `consultoria.html`, `diagnostico-empresarial.html`, `desenvolvimento-de-sites-e-aplicativos.html` |
 | Institucional | `sobre-nos.html`, `cases.html`, `suporte.html`, `programa-finder.html` |
 
+## SEO e Google
+
+O SEO técnico está publicado. A configuração do Google (Search Console, GA4, Tag Manager, Meu Negócio, Bing) está listada em [`TAREFAS-GOOGLE.md`](TAREFAS-GOOGLE.md).
+
 ## Estrutura do repositório
 
 ```
