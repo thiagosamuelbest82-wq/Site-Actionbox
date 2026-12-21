@@ -4,7 +4,7 @@ const { LPS, SITE } = require('./lp-data.js');
 const S = __dirname, OUT = path.join(S, 'lp', 'out');
 const ROOT = 'C:/Users/Admin/Desktop/DESENVOLVIMENTO/Site Actionbox Sistemas/publicar';
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const WA = '5538991420242';
+const WA = '553821000740';
 
 const CSS = `
 :root{--ink:#0d0e12;--red:#e4161e;--red2:#ff3b43;--bg:#f5f6f8;--line:#e3e5ea;--mute:#6b7080;--slate:#3a3d47}
@@ -153,7 +153,7 @@ ${logos}
 
 <section class="final" id="contato"><div class="wrap"><div><span class="tag" style="color:var(--red2)">Próximo passo</span><h2>Vamos conversar sobre a sua operação?</h2><p class="l">Deixe seu contato e receba uma demonstração e uma proposta sem compromisso, com atendimento próximo e especializado.</p>
 <a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(lp.wa)}" target="_blank" rel="noopener">Prefiro falar no WhatsApp</a>
-<div class="contacts"><span>📞 <a href="tel:+553821000740">(38) 2100-0740</a> · <a href="tel:+5538991420242">(38) 99142-0242</a></span><span>✉️ <a href="mailto:comercial@actionboxsistemas.com.br">comercial@actionboxsistemas.com.br</a></span></div></div>
+<div class="contacts"><span>📞 <a href="tel:+553821000740">(38) 2100-0740</a> · <a href="tel:+553821000740">(38) 2100-0740</a></span><span>✉️ <a href="mailto:comercial@actionboxsistemas.com.br">comercial@actionboxsistemas.com.br</a></span></div></div>
 <div class="card"><h2>${esc(lp.cta)}</h2><p class="sub">Resposta em horário comercial.</p>${form(lp, 'f2', lp.cta)}</div></div></section>
 
 <footer><div class="wrap"><div><img src="${SITE}/assets/actionbox-header-negativo.svg" alt="Actionbox" width="150" height="30"><p style="margin-top:8px">© 2026 Actionbox Sistemas e Consultoria. Franquia autorizada Linx/TOTVS.</p></div><div><a href="${lp.more[1]}">${esc(lp.more[0])}</a> · <a href="${SITE}/">Site da Actionbox</a></div></div></footer>
@@ -173,7 +173,7 @@ document.querySelectorAll('form.lf').forEach(function(f){
   fetch('contato.php',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(d){
    if(d.ok){f.style.display='none';document.getElementById(f.id+'-ok').style.display='block';if(window.gtag)gtag('event','generate_lead',{lp:f.dataset.lp});if(window.fbq)fbq('track','Lead');if(window.dataLayer)dataLayer.push({event:'lead',lp:f.dataset.lp})}
    else{er.textContent=d.erro||'Não foi possível enviar. Chame no WhatsApp.';er.style.display='block';b.disabled=false;b.textContent='Tentar de novo →'}
-  }).catch(function(){er.textContent='Não foi possível enviar agora. Fale conosco pelo WhatsApp (38) 99142-0242.';er.style.display='block';b.disabled=false;b.textContent='Tentar de novo →'});
+  }).catch(function(){er.textContent='Não foi possível enviar agora. Fale conosco pelo WhatsApp (38) 2100-0740.';er.style.display='block';b.disabled=false;b.textContent='Tentar de novo →'});
  });
 });
 })();
