@@ -3,6 +3,12 @@
 Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
 Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
 
+## 2026-12-20 – Conversões, WhatsApp Business e Search Console
+- Search Console verificado por TXT no DNS; sitemap processado (56 páginas); GTM-NJMN4D9Z ativo; GA4 G-YFX7K208HB publicado no GTM.
+- Evento generate_lead (dataLayer) no envio dos 18 formulários; conversões click_whatsapp/telefone/email criadas no GTM.
+- WhatsApp do site e das 7 landing pages: (38) 2100-0740 (WhatsApp Business). contato.php atualizado. lp-build.js atualizado.
+- Botão flutuante e card da home com ícone oficial do WhatsApp (SVG).
+
 ## 2026-12-20 – Google: acompanhamento, IndexNow e plano de anúncios
 - Novo `assets/tags-config.js` (IDs do GTM/GA4, vazios) e `assets/consent.js` (Consent Mode v2 + aviso de cookies; só aparece com ID). Incluídos em todas as páginas.
 - CSP liberada para googletagmanager.com e google-analytics.com.

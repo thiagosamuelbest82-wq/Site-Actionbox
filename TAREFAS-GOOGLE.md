@@ -79,6 +79,23 @@ Site canônico: `https://www.actionboxsistemas.com.br/` (o domínio sem www redi
 - [ ] Adicionar endereço ao schema da home depois do passo 4
 - [x] Aviso de cookies/LGPD: implementado (aparece quando os IDs forem preenchidos)
 
-## Pendência: WhatsApp nas landing pages
-- [ ] O site principal usa o WhatsApp Business **(38) 2100-0740** (`wa.me/553821000740`) desde 2026-12-20.
-- [ ] As landing pages (`landing-pages/*` e `ferramentas/lp-build.js`) ainda usam o número antigo **(38) 99142-0242**. Trocar **depois** que o usuário terminar de avaliar cada uma (as landing pages não devem ser alteradas antes disso).
+## Pendência: WhatsApp nas landing pages (CONCLUÍDA em 2026-12-20)
+- [x] O site principal usa o WhatsApp Business **(38) 2100-0740** (`wa.me/553821000740`) desde 2026-12-20.
+- [x] As landing pages (`landing-pages/*` e `ferramentas/lp-build.js`) ainda usam o número antigo **(38) 99142-0242**. Trocar **depois** que o usuário terminar de avaliar cada uma (as landing pages não devem ser alteradas antes disso).
+
+## Onde paramos (2026-12-20) · continuar amanhã
+Feito:
+- [x] Search Console: domínio verificado (TXT no DNS), sitemap enviado (56 páginas, 0 erros), home com indexação solicitada
+- [x] Tag Manager `GTM-NJMN4D9Z` no site (com aviso de cookies/Consent Mode) e tag do GA4 `G-YFX7K208HB` publicada
+- [x] Conversões publicadas no Tag Manager: click_whatsapp, click_telefone, click_email, generate_lead (formulário envia o evento pelo dataLayer)
+- [x] WhatsApp do site e das landing pages trocado para (38) 2100-0740 (WhatsApp Business); ícone oficial no botão flutuante e no card da home
+
+Próximos passos (na ordem):
+1. [ ] Analytics: Admin > Exibição de dados > Eventos > aba Eventos-chave > Novo evento-chave: criar `generate_lead`, `click_whatsapp`, `click_telefone`, `click_email` (os padrão close_convert_lead, purchase, qualify_lead não são nossos; desativar purchase). Não usar "Criar evento".
+2. [ ] Testar em aba anônima (Aceitar cookies; clicar WhatsApp, telefone, e-mail; enviar formulário) e ver em Relatórios > Tempo real
+3. [ ] Analytics: vincular ao Search Console (Admin > Vínculos de produtos); retenção de dados 14 meses
+4. [ ] Search Console: em 7 dias ver Páginas (erros/indexadas); em 14 dias ver Desempenho; pedir indexação de microvix, erp-e-millennium, linx-commerce, consultoria
+5. [ ] Google Meu Negócio: criar perfil (negócio com área de atuação, endereço oculto), verificar, enviar logo/capa/galeria, publicar as 12 postagens (2 por semana) usando (38) 2100-0740. Material em google-meu-negocio/
+6. [ ] Google Ads (só depois do 1): conta, vincular GA4, importar conversões, campanhas do plano em google-ads-seo/
+7. [ ] Opcional: Bing Webmaster Tools (importar do Search Console); revisar títulos acima de 60 caracteres (muda texto visível: só com aprovação)
+Observação: existe um segundo contêiner GTM-53RKWPJR na conta; o site usa só o GTM-NJMN4D9Z.
