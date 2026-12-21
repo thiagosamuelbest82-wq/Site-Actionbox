@@ -25,7 +25,7 @@ if (!is_string($hostOrigem) || !preg_match("/^(www\.)?actionboxsistemas\.com\.br
 $ip = $_SERVER["REMOTE_ADDR"] ?? "0";
 $arq = sys_get_temp_dir() . "/ab_form_" . md5($ip);
 $marcas = is_file($arq) ? array_filter(array_map("intval", explode(",", (string)@file_get_contents($arq))), fn($t) => $t > time() - 3600) : [];
-if (count($marcas) >= 5) { http_response_code(429); resp(false, "Muitos envios seguidos. Tente novamente mais tarde ou fale pelo WhatsApp (38) 99142-0242."); }
+if (count($marcas) >= 5) { http_response_code(429); resp(false, "Muitos envios seguidos. Tente novamente mais tarde ou fale pelo WhatsApp (38) 2100-0740."); }
 
 // Anti-spam: campo oculto que humanos não preenchem
 if (!empty($_POST['site'])) { resp(true); }
@@ -111,4 +111,4 @@ if ($enviado) {
     resp(true);
 }
 http_response_code(500);
-resp(false, 'Não foi possível enviar agora. Fale conosco pelo WhatsApp (38) 99142-0242.');
+resp(false, 'Não foi possível enviar agora. Fale conosco pelo WhatsApp (38) 2100-0740.');
