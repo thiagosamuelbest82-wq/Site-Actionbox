@@ -78,3 +78,7 @@ Site canônico: `https://www.actionboxsistemas.com.br/` (o domínio sem www redi
 - [x] Compressão verificada: Brotli ativo
 - [ ] Adicionar endereço ao schema da home depois do passo 4
 - [x] Aviso de cookies/LGPD: implementado (aparece quando os IDs forem preenchidos)
+
+## Pendência: WhatsApp nas landing pages
+- [ ] O site principal usa o WhatsApp Business **(38) 2100-0740** (`wa.me/553821000740`) desde 2026-12-20.
+- [ ] As landing pages (`landing-pages/*` e `ferramentas/lp-build.js`) ainda usam o número antigo **(38) 99142-0242**. Trocar **depois** que o usuário terminar de avaliar cada uma (as landing pages não devem ser alteradas antes disso).
