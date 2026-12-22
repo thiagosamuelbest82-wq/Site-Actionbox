@@ -72,6 +72,24 @@ function ab_smtp($cfg, $to, $assunto, $corpo, $replyNome, $replyEmail) {
     return $okAll;
 }
 
+// ---- Lead no CRM (Actionbox Service): endereço e chave ficam fora do site, em .ab-crm.php. Sem o arquivo, nada muda. ----
+function ab_crm($dados) {
+    for ($i = 1; $i <= 5; $i++) {
+        $f = __DIR__; for ($j = 0; $j < $i; $j++) { $f = dirname($f); }
+        $f .= '/.ab-crm.php';
+        if (!is_file($f)) continue;
+        $c = @include $f;
+        if (!is_array($c) || empty($c['url']) || empty($c['chave'])) return;
+        // Espera no máximo 5 s; se o CRM falhar, o formulário segue normalmente.
+        @file_get_contents($c['url'], false, stream_context_create(['http' => [
+            'method' => 'POST', 'timeout' => 5, 'ignore_errors' => true,
+            'header' => "Content-Type: application/json\r\nX-Chave-Site: " . $c['chave'],
+            'content' => json_encode($dados, JSON_INVALID_UTF8_SUBSTITUTE),
+        ]]));
+        return;
+    }
+}
+
 function limpa($v, $max = 2000) {
     $v = trim(strip_tags((string)$v));
     $v = str_replace(["\r", "\n"], ' ', $v); // evita injeção de cabeçalho
@@ -101,6 +119,8 @@ $assunto = '=?UTF-8?B?' . base64_encode("Contato do site: $nome") . '?=';
 $headers = "From: Site Actionbox <" . REMETENTE . ">\r\n"
          . "Reply-To: $nome <$email>\r\n"
          . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+
+ab_crm(['nome' => $nome, 'email' => $email, 'telefone' => $telefone, 'empresa' => $empresa, 'interesse' => $interesse, 'mensagem' => $mensagem, 'pagina' => limpa($_SERVER['HTTP_REFERER'] ?? '', 200)]);
 
 $cfgSmtp = ab_cfg();
 $enviado = $cfgSmtp ? ab_smtp($cfgSmtp, DESTINO, $assunto, $corpo, $nome, $email) : false;

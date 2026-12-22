@@ -307,7 +307,7 @@ let a=setInterval(()=>{if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4)t.scrollTo
   <div class="cta-box reveal">
     <div><span class="tag" style="color:var(--red-l)">Contato</span><h2>Vamos colocar a sua operação em ação?</h2><p>Conte o que você precisa e um consultor Actionbox retorna rapidamente.</p>
       <ul><li>✓ Demonstração personalizada</li><li>✓ Proposta sem compromisso</li><li>✓ Atendimento por WhatsApp ou videochamada</li></ul></div>
-    <form onsubmit="event.preventDefault();var f=this,o=document.getElementById('ok'),b=f.querySelector('button');b.disabled=true;fetch('contato.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){o.textContent=d.ok?'Obrigado! Entraremos em contato em breve.':(d.erro||'Não foi possível enviar. Fale conosco pelo WhatsApp.');o.style.display='block';if(d.ok){window.dataLayer=window.dataLayer||[];dataLayer.push({event:"generate_lead",form_page:location.pathname});f.reset()}}).catch(function(){o.textContent='Não foi possível enviar. Fale conosco pelo WhatsApp (38) 2100-0740.';o.style.display='block'}).finally(function(){b.disabled=false})">
+    <form onsubmit="event.preventDefault();var f=this,o=document.getElementById('ok'),b=f.querySelector('button');b.disabled=true;fetch('contato.php',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){o.textContent=d.ok?'Obrigado! Entraremos em contato em breve.':(d.erro||'Não foi possível enviar. Fale conosco pelo WhatsApp.');o.style.display='block';if(d.ok){window.dataLayer=window.dataLayer||[];dataLayer.push({event:'generate_lead',form_page:location.pathname});f.reset()}}).catch(function(){o.textContent='Não foi possível enviar. Fale conosco pelo WhatsApp (38) 2100-0740.';o.style.display='block'}).finally(function(){b.disabled=false})">
       <input name="nome" placeholder="Seu nome" required><input name="email" type="email" placeholder="E-mail" required><input name="telefone" type="tel" placeholder="Telefone / WhatsApp" required>
       <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
       <select name="interesse" aria-label="Interesse"><option>Tenho interesse em…</option><option>E-millennium</option><option>Linx ERP</option><option>Seta Digital</option><option>Linx Commerce</option><option>Reshop</option><option>Plugg.To</option><option>PlugBoleto</option><option>Microvix</option><option>Equals</option><option>Suporte</option></select>
@@ -342,5 +342,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
  io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-<script src="assets/tags-config.js" defer></script><script src="assets/consent.js" defer></script></body>
+<script src="assets/tags-config.js" defer></script><script src="assets/consent.js" defer></script><script>/* mascara de telefone */document.addEventListener('input',function(e){var c=e.target;if(c.name!=='telefone')return;var d=c.value.replace(/\D/g,'');if(d.length>11&&d.indexOf('55')===0)d=d.slice(2);d=d.slice(0,11);var n=d.length>10?7:6;c.value=d.length<3?d:'('+d.slice(0,2)+') '+(d.length<=6?d.slice(2):d.slice(2,n)+'-'+d.slice(n))});</script>
+</body>
 </html>
