@@ -219,6 +219,9 @@ php = php.replace("$interesse = limpa($_POST['interesse'] ?? '', 80);", "$intere
 php = php.replace('"Novo contato pelo site Actionbox Sistemas\\n\\n"', '"Novo contato pelo site Actionbox Sistemas" . ($lp !== "" ? " (landing page: $lp)" : "") . "\\n\\n"');
 php = php.replace("$assunto = '=?UTF-8?B?' . base64_encode(\"Contato do site: $nome\") . '?=';", "$assunto = '=?UTF-8?B?' . base64_encode(($lp !== '' ? \"[LP $lp] \" : '') . \"Contato do site: $nome\") . '?=';");
 php = php.replace('"Página: $pagina\\nData: "', '"Página: $pagina\\n" . ($porte !== "" ? "Porte: $porte\\n" : "") . ($utm !== "" ? "Campanha: $utm\\n" : "") . "Data: "');
+// o CRM também recebe o porte e a campanha
+php = php.replace("limpa($_SERVER['HTTP_REFERER'] ?? '', 200)]);", () => "limpa($_SERVER['HTTP_REFERER'] ?? '', 200), 'porte' => $porte, 'utm' => $utm]);");
+if (!php.includes("'utm' => $utm]")) throw new Error('patch do CRM no contato.php falhou');
 if (!php.includes('landing page') || !php.includes('[LP ') || !php.includes('Porte:')) throw new Error('patch contato.php falhou');
 
 fs.rmSync(OUT, { recursive: true, force: true });

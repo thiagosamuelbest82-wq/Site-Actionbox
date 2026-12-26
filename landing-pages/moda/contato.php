@@ -123,7 +123,7 @@ $headers = "From: Site Actionbox <" . REMETENTE . ">\r\n"
          . "Reply-To: $nome <$email>\r\n"
          . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
-ab_crm(['nome' => $nome, 'email' => $email, 'telefone' => $telefone, 'empresa' => $empresa, 'interesse' => $interesse, 'mensagem' => $mensagem, 'pagina' => limpa($_SERVER['HTTP_REFERER'] ?? '', 200)]);
+ab_crm(['nome' => $nome, 'email' => $email, 'telefone' => $telefone, 'empresa' => $empresa, 'interesse' => $interesse, 'mensagem' => $mensagem, 'pagina' => limpa($_SERVER['HTTP_REFERER'] ?? '', 200), 'porte' => $porte, 'utm' => $utm]);
 
 $cfgSmtp = ab_cfg();
 $enviado = $cfgSmtp ? ab_smtp($cfgSmtp, DESTINO, $assunto, $corpo, $nome, $email) : false;

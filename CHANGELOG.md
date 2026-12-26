@@ -3,6 +3,10 @@
 Site estático em HTML (sem WordPress). Domínio: actionboxsistemas.com.br (Hostinger).
 Pastas `app/` e `mkt/` no servidor pertencem a subdomínios: nunca apagar ao publicar.
 
+## 2026-12-26 – Porte e campanha no CRM
+- O `contato.php` das 7 landing pages passou a enviar `porte` e `utm` ao CRM. Publicado no ar (edição arquivo a arquivo). Envio real não testado.
+- `ferramentas/lp-build.js` gera o `contato.php` já com essa alteração.
+
 ## 2026-12-20 – Conversões, WhatsApp Business e Search Console
 - Search Console verificado por TXT no DNS; sitemap processado (56 páginas); GTM-NJMN4D9Z ativo; GA4 G-YFX7K208HB publicado no GTM.
 - Evento generate_lead (dataLayer) no envio dos 18 formulários; conversões click_whatsapp/telefone/email criadas no GTM.
